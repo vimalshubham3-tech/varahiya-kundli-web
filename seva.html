@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon-192.png"><title>निःशुल्क ज्योतिष सेवा — कार्यालय</title><meta name="theme-color" content="#6b1c28">
+<style>
+body{margin:0;background:#fbf0d4;font-family:"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#3a1a1f}
+header{background:#6b1c28;color:#ffd978;padding:12px 14px;font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center}
+header a{color:#ffd978;font-size:14px;margin-left:auto}
+main{max-width:600px;margin:auto;padding:8px 10px 60px}
+.tb{display:flex;gap:4px;position:sticky;top:0;background:#fbf0d4;padding:6px 0;z-index:5}
+.tb button{flex:1;padding:9px 2px;font-size:13px}
+.c{background:#fff;border:1px solid #d9c38a;border-radius:12px;padding:10px;margin:10px 0}
+h3{margin:0 0 8px;color:#6b1c28;font-size:16px}
+button,a.d{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:9px 12px;margin:3px 3px 3px 0;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block;cursor:pointer}
+button.g{background:#2e7d32;color:#fff}button.r{background:#c62828;color:#fff}button.on{background:#6b1c28;color:#ffd978}button.s{padding:6px 9px;font-size:13px}
+input,textarea,select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin:4px 0;background:#fffdf7}
+label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
+.r2{display:flex;gap:8px}.r2>*{flex:1;min-width:0}
+.m{font-size:13px;color:#6b4a1d;margin-top:6px;line-height:1.5}
+.cl{border-left:5px solid #c9972b;padding:8px 10px;margin:8px 0;background:#fffaf0;border-radius:8px}
+.cl.fu{border-left-color:#c62828;background:#fff1ee}
+.cl b{font-size:16px;color:#6b1c28}
+.bd{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#e8dcb5;color:#5d0d1c;margin-left:6px}
+.st{display:flex;gap:8px;text-align:center}.st>div{flex:1;background:#fff3d0;border-radius:10px;padding:8px 4px}.st b{display:block;font-size:22px;color:#6b1c28}
+.ck{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee;font-size:15px}.ck input{width:20px;height:20px;margin:0;flex:0 0 20px}
+#eng{position:fixed;left:0;right:0;top:46px;bottom:0;width:100%;height:calc(100% - 46px);border:0;background:#fff;display:none;z-index:50}
+#eng.show{display:block}
+#ovbar{position:fixed;left:0;right:0;top:0;height:46px;background:#6b1c28;color:#ffd978;display:none;align-items:center;gap:10px;padding:0 10px;z-index:51;font-weight:700}
+#ovbar.show{display:flex}
+#slip{background:#fff;border:3px double #6b1c28;border-radius:10px;padding:14px;margin-top:10px;line-height:1.6}
+#slip h2{text-align:center;color:#6b1c28;margin:0}#slip .bh{text-align:center;font-size:13px;color:#6b1c28}
+#slip .g1{border-top:1px dashed #c9a15a;padding-top:6px;margin-top:8px}
+@media print{body>*:not(#slipwrap){display:none!important}#slipwrap{display:block!important}#slipwrap button{display:none!important}#slip{margin:0}}
+</style></head><body>
+<header>🙏 निःशुल्क ज्योतिष सेवा — कार्यालय <a href="vjadmin-k7x2.html">← मास्टर एडमिन</a></header>
+<main>
+<div class="tb"><button class="on" data-t="cl">👥 ग्राहक</button><button data-t="tl">🔮 औज़ार</button><button data-t="cn">📋 परामर्श</button><button data-t="sl">🙏 उपाय पर्ची</button><button data-t="ms">📣 संदेश</button><button data-t="pd">💰 सशुल्क</button></div>
+
+<section id="cl">
+<div class="c"><div class="st"><div><b id="n1">0</b>कुल</div><div><b id="n2">0</b>आज फ़ॉलो-अप</div><div><b id="n3">0</b>लंबित</div></div></div>
+<div class="c"><h3>➕ नया ग्राहक</h3>
+<input id="f_n" placeholder="नाम"><div class="r2"><input id="f_m" inputmode="numeric" placeholder="मोबाइल (10 अंक)"><input id="f_d" type="date" title="जन्म तारीख़"></div>
+<div class="r2"><input id="f_t" type="time" title="जन्म समय"><select id="f_c"></select></div>
+<textarea id="f_p" rows="2" placeholder="समस्या / प्रश्न (विवाह, नौकरी, स्वास्थ्य…)"></textarea>
+<button class="g" id="f_a">+ जोड़ें</button><div class="m" id="f_msg"></div></div>
+<input id="q" placeholder="🔍 खोजें — नाम / मोबाइल / समस्या">
+<div id="list"></div>
+<div class="c"><h3>💾 बैकअप</h3><div class="m">सारा रिकॉर्ड केवल इसी फ़ोन के ब्राउज़र में रहता है — बैकअप ज़रूर लें। ब्राउज़र का डेटा साफ़ होने पर रिकॉर्ड मिट सकता है।</div><button id="ex">⬇️ बैकअप डाउनलोड</button><button id="im">⬆️ बैकअप से वापस लाएँ</button><input type="file" id="imf" accept=".json" style="display:none"></div>
+<div class="c"><h3>💾 बैकअप (ग्राहक, परामर्श, मिलान, ऑर्डर)</h3><div class="m" id="bk_m"></div><button class="g" id="bk_d">बैकअप डाउनलोड करें</button><button id="bk_r">बैकअप वापस डालें</button><input type="file" id="bk_f" accept=".json,application/json" style="display:none"></div>
+</section>
+<section id="tl" style="display:none">
+<div class="c"><h3>🔮 ऐप के औज़ार — सीधे यहीं</h3><div class="m">ऐप खोले बिना, इसी पेज पर। कुंडली खुलने के बाद ऊपर "कुंडली PDF / प्रिंट" से PDF बना सकते हैं।</div><div class="m" id="eng_st">इंजन लोड हो रहा है…</div>
+<div id="tools"></div></div>
+</section>
+
+<section id="cn" style="display:none">
+<div class="c"><h3>📅 फ़ॉलो-अप (आज व बाकी)</h3><div id="fu"></div></div>
+<div class="c"><h3>📋 परामर्श दर्ज करें</h3>
+<label>ग्राहक</label><select id="c_c"></select>
+<button class="g" id="c_k">🔮 कुंडली सार निकालें (लग्न, राशि, नक्षत्र, दशा)</button><div id="c_ks" class="m"></div>
+<button class="g" id="c_fp">🔭 भविष्य-पत्र (दशा 10 वर्ष, गोचर 5 वर्ष)</button><div id="c_fps" class="m"></div>
+<div class="r2"><input id="c_dt" type="date"><select id="c_tp"><option>विवाह</option><option>नौकरी / करियर</option><option>व्यापार / धन</option><option>संतान</option><option>स्वास्थ्य</option><option>शिक्षा</option><option>वास्तु</option><option>मुहूर्त</option><option>अन्य</option></select></div>
+<textarea id="c_q" rows="2" placeholder="प्रश्न / समस्या"></textarea>
+<textarea id="c_a" rows="3" placeholder="आपका विश्लेषण / संकेत"></textarea>
+<textarea id="c_u" rows="2" placeholder="बताए उपाय"></textarea>
+<label>अगला फ़ॉलो-अप (वैकल्पिक)</label><input id="c_f" type="date">
+<button class="g" id="c_add">+ परामर्श सहेजें</button><div class="m" id="c_msg"></div></div>
+<div class="c"><h3>💍 कुंडली मिलान — कारण व उपाय सहित</h3><div class="m">दोनों ग्राहक सूची से चुनें (जन्म-तारीख़ ज़रूरी; समय न हो तो चंद्र-नक्षत्र से)। आठों कूट, मांगलिक, परिहार, कारण व उपाय।</div>
+<div class="r2"><select id="m_g"></select><select id="m_b"></select></div>
+<button class="g" id="m_go">💍 मिलान निकालें</button><div class="m" id="m_msg"></div><div id="m_res"></div>
+<div id="m_hist"></div></div>
+<div class="c"><h3>🗂️ इस ग्राहक का परामर्श-इतिहास</h3><div id="c_log"></div>
+<button class="g" id="c_rep">🖨️ परामर्श रिपोर्ट (PDF / प्रिंट)</button></div>
+</section>
+
+<section id="sl" style="display:none">
+<div class="c"><h3>🙏 उपाय पर्ची बनाएँ</h3><div class="m">ग्रह चुनें — ऐप के सत्यापित जैन उपाय (दान, सद्-आचरण, जैन पाठ, णमोकार जाप, पूजन) पर्ची में आ जाएँगे।</div>
+<label>ग्राहक</label><select id="s_c"></select><input id="s_n" placeholder="या नाम सीधे लिखें">
+<div id="s_g"></div><label>आपका अतिरिक्त परामर्श (वैकल्पिक)</label><textarea id="s_x" rows="3"></textarea>
+<button class="g" id="s_b">पर्ची बनाएँ</button></div>
+<div id="slipwrap"></div>
+</section>
+
+<section id="pd" style="display:none">
+<div class="c"><h3>⚙️ UPI व सेवा के दर</h3><div class="m">UPI-ID और दर आप स्वयं भरें; ये इसी फ़ोन में सहेजे जाते हैं।</div>
+<input id="pd_u" placeholder="आपकी UPI ID (जैसे नाम@bank)"><input id="pd_p" placeholder="UPI पर दिखने वाला नाम">
+<div id="pd_r"></div><button id="pd_ra">+ सेवा जोड़ें</button><button class="g" id="pd_sv">सहेजें</button></div>
+<div class="c"><h3>➕ नया ऑर्डर</h3><select id="pd_c"></select><input id="pd_n" placeholder="या नाम सीधे लिखें"><input id="pd_m" placeholder="मोबाइल (WhatsApp हेतु)" inputmode="numeric">
+<select id="pd_s"></select><input id="pd_a" placeholder="राशि ₹" inputmode="numeric"><button class="g" id="pd_add">ऑर्डर जोड़ें</button></div>
+<div class="c"><h3>📒 ऑर्डर रजिस्टर</h3><div id="pd_t" class="m"></div><div id="pd_l"></div></div>
+</section>
+<section id="ms" style="display:none">
+<div class="c"><h3>📣 सेवा की सूचना (शेयर करने हेतु)</h3><div class="m">संदेश बदल भी सकते हैं।</div><textarea id="mt" rows="9"></textarea>
+<button class="g" id="mw">WhatsApp पर भेजें</button><button id="mc">कॉपी करें</button></div>
+<div class="c"><h3>ग्राहक को शुरुआती उत्तर</h3><textarea id="mt2" rows="5">जय जिनेन्द्र 🙏
+आपकी जानकारी मिल गई है। मैं आपकी कुंडली देखकर शीघ्र उत्तर दूँगा। यह सेवा पूरी तरह निःशुल्क है।</textarea><button id="mc2">कॉपी करें</button></div>
+</section>
+</main>
+
+<div id="ovbar"><button id="ovb" class="s">← वापस</button><span id="ovt"></span></div>
+<iframe id="eng" title="ऐप"></iframe>
+
+<script>
+var $=function(i){return document.getElementById(i)},KEY='vj_seva_v1',APP='https://tinyurl.com/varahiya-jyotish-darshan';
+function ld(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function sv(L){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){alert('सहेजना विफल')}}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return (n<10?'0':'')+n}
+function td(){var t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
+var ST=['नया','परामर्श दिया','फ़ॉलो-अप','पूरा'];
+/* --- इंजन (ऐप का छिपा हुआ iframe) --- */
+var W=null,ready=false,CT,UP,GS,PL;
+function eng(){return $('eng')}
+function loadEng(){var f=eng();f.src='index.html';f.onload=function(){var n=0,iv=setInterval(function(){n++;try{var w=f.contentWindow;if(w.document.getElementById('go3')&&w.vjEng&&w.vjEng.CITIES&&w.vjEng.UPY){W=w;CT=w.vjEng.CITIES;UP=w.vjEng.UPY;GS=w.vjEng.GSP;PL=w.vjEng.PL_H;ready=true;clearInterval(iv);onReady()}}catch(e){}if(n>80){clearInterval(iv);$('eng_st').textContent='इंजन लोड नहीं हुआ — पेज फिर खोलें।'}},250)}}
+function buildTools(){var seen={},h='<button class="g" data-t="">📱 पूरा ऐप — मुख्य मेनू (सब कार्ड)</button>';try{[].forEach.call(W.document.querySelectorAll('button.tab[id^="tab-"]'),function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();if(!t||seen[b.id])return;seen[b.id]=1;h+='<button data-t="'+b.id+'">'+E(t)+'</button>'})}catch(e){}if(h.split('<button').length<5)h+=TOOLS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');$('tools').innerHTML=h}
+function onReady(){buildTools();try{var st=W.document.createElement('style');st.textContent='#vj_rfb,#vj_pnb,#vj_upd,#vj_disc{display:none!important}';W.document.head.appendChild(st)}catch(e){}$('eng_st').textContent='✅ इंजन तैयार';var h='';CT.forEach(function(c,i){h+='<option value="'+i+'">'+E(c[0])+'</option>'});var ci=Number(localStorage.getItem('vj_city'));$('f_c').innerHTML=h;$('f_c').value=String(CT[ci]?ci:1);R();mkS()}
+var TOOLS=[['tab-k','🔮 कुंडली व फलादेश'],['tab-b','💞 जन्म से मिलान'],['tab-n','🔤 नाम से मिलान'],['tab-p','🌅 पंचांग व मुहूर्त'],['tab-m','📅 मुहूर्त (सभी)'],['tab-q','❓ प्रश्न चूड़ामणि'],['tab-a','🔢 अंक ज्योतिष'],['tab-lk','📕 लाल किताब'],['tab-hr','🖐️ हस्तरेखा'],['tab-sm','🧿 सामुद्रिक व शकुन'],['tab-r','💎 रत्न ज्योतिष'],['tab-d','🩺 स्वास्थ्य ज्योतिष'],['tab-v','🏠 वास्तु'],['tab-o','🛠️ समस्या व उपाय'],['tab-x','💍 विवाह समय']];
+function openApp(tab,title,pre){if(!ready){alert('इंजन अभी लोड हो रहा है, कुछ क्षण बाद फिर दबाएँ।');return}
+ var d=W.document;if(tab){d.body.classList.remove('vjhm');var t=d.getElementById(tab);if(t)t.click()}else{d.body.classList.add('vjhm')}
+ $('ovt').textContent=title||'';$('ovbar').classList.add('show');eng().classList.add('show');
+ if(pre&&tab==='tab-k')setTimeout(function(){var S=function(i,v){var e=d.getElementById(i);if(e){e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};S('bk_name',pre.n);S('bk_date',pre.d);S('bk_time',pre.t||'12:00');S('bk_place',String(pre.c));S('bk_off','5.5');var g=d.getElementById('go3');if(g)g.click()},350)}
+$('ovb').onclick=function(){$('ovbar').classList.remove('show');eng().classList.remove('show')};
+$('tools').innerHTML=TOOLS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+$('tools').onclick=function(e){var b=e.target.closest('button');if(b)openApp(b.getAttribute('data-t'),b.textContent)};
+/* --- टैब --- */
+document.querySelector('.tb').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(document.querySelectorAll('.tb button'),function(x){x.classList.toggle('on',x===b)});['cl','tl','cn','sl','ms','pd'].forEach(function(s){$(s).style.display=s===b.getAttribute('data-t')?'block':'none'})};
+/* --- ग्राहक --- */
+function R(){var L=ld(),q=($('q').value||'').toLowerCase(),t=td();
+ $('n1').textContent=L.length;$('n2').textContent=L.filter(function(c){return c.fu&&c.fu<=t&&c.st!=='पूरा'}).length;$('n3').textContent=L.filter(function(c){return c.st!=='पूरा'}).length;
+ var rows=L.map(function(c,i){c.i=i;return c}).filter(function(c){return !q||(c.n+' '+c.m+' '+c.p).toLowerCase().indexOf(q)>=0}).sort(function(a,b){var af=a.fu&&a.fu<=t&&a.st!=='पूरा'?0:1,bf=b.fu&&b.fu<=t&&b.st!=='पूरा'?0:1;return af-bf||(b.dt||'').localeCompare(a.dt||'')});
+ $('list').innerHTML=rows.length?rows.map(function(c){var due=c.fu&&c.fu<=t&&c.st!=='पूरा',m=(c.m||'').replace(/\D/g,'');return '<div class="cl'+(due?' fu':'')+'"><b>'+E(c.n)+'</b><span class="bd">'+E(c.st)+'</span>'+(c.fu?'<span class="bd">फ़ॉलो-अप '+E(c.fu)+'</span>':'')+'<div class="m">'+E([c.m,c.d?c.d.split('-').reverse().join('/')+(c.t?' '+c.t:''):'',c.p].filter(Boolean).join(' · '))+(c.nt?'<br>📝 '+E(c.nt):'')+'</div>'+(c.d?'<button class="s" data-a="k" data-i="'+c.i+'">🔮 कुंडली</button>':'')+'<button class="s" data-a="s" data-i="'+c.i+'">🙏 पर्ची</button>'+(m?'<a class="d s" target="_blank" rel="noopener" href="https://wa.me/'+(m.length===10?'91'+m:m)+'?text='+encodeURIComponent('जय जिनेन्द्र 🙏 '+c.n+' जी, आपकी कुंडली/प्रश्न के बारे में सूचना:')+'">WhatsApp</a><a class="d s" href="tel:'+m+'">📞</a>':'')+'<button class="s" data-a="e" data-i="'+c.i+'">✏️ स्थिति/नोट</button><button class="s r" data-a="x" data-i="'+c.i+'">हटाएँ</button></div>'}).join(''):'<div class="m">कोई ग्राहक नहीं।</div>'}
+$('q').oninput=R;
+$('f_a').onclick=function(){var n=$('f_n').value.trim();if(!n){$('f_msg').textContent='नाम भरें';return}var L=ld();L.push({n:n,m:$('f_m').value.trim(),d:$('f_d').value,t:$('f_t').value,c:Number($('f_c').value||1),p:$('f_p').value.trim(),st:'नया',dt:td(),fu:'',nt:''});sv(L);['f_n','f_m','f_d','f_t','f_p'].forEach(function(i){$(i).value=''});$('f_msg').textContent='✅ जोड़ा गया';R();mkS()};
+$('list').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)return;var L=ld(),i=+b.getAttribute('data-i'),c=L[i],a=b.getAttribute('data-a');
+ if(a==='k')openApp('tab-k','🔮 '+c.n,{n:c.n,d:c.d,t:c.t,c:c.c});
+ else if(a==='s'){document.querySelector('.tb [data-t=sl]').click();$('s_c').value=String(i);$('s_n').value=''}
+ else if(a==='x'){if(confirm(c.n+' का रिकॉर्ड हटाएँ?')){L.splice(i,1);sv(L);R();mkS()}}
+ else if(a==='e'){var s=prompt('स्थिति: 1 नया · 2 परामर्श दिया · 3 फ़ॉलो-अप · 4 पूरा (संख्या)',String(ST.indexOf(c.st)+1));if(s===null)return;var k=Number(s);if(k>=1&&k<=4)c.st=ST[k-1];var f=prompt('फ़ॉलो-अप तारीख़ (YYYY-MM-DD, खाली = नहीं)',c.fu||'');if(f!==null)c.fu=f.trim();var nt=prompt('नोट',c.nt||'');if(nt!==null)c.nt=nt;sv(L);R()}};
+$('ex').onclick=function(){var b=new Blob([JSON.stringify(ld(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='seva-backup-'+td()+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('im').onclick=function(){$('imf').click()};
+$('imf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(confirm(d.length+' रिकॉर्ड वापस लाएँ? (मौजूदा रिकॉर्ड बदल जाएगा)')){sv(d);R();mkS()}}catch(e){alert('फ़ाइल सही नहीं है')}};r.readAsText(f)};
+/* --- उपाय पर्ची --- */
+function mkS(){pSel();cSel();cFU();mSel();var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
+ if(ready&&!$('s_g').innerHTML)$('s_g').innerHTML=UP.map(function(u,i){return '<label class="ck"><input type="checkbox" value="'+i+'"> '+E(PL[i])+' ('+E(u[0])+')</label>'}).join('')}
+$('s_b').onclick=function(){if(!ready){alert('इंजन लोड हो रहा है');return}var L=ld(),ci=$('s_c').value,nm=$('s_n').value.trim()||(ci!==''?L[ci].n:''),sel=[].slice.call(document.querySelectorAll('#s_g input:checked')).map(function(x){return +x.value});
+ if(!nm||!sel.length){alert('नाम और कम से कम एक ग्रह चुनें');return}
+ var h='<div id="slip"><div class="bh">॥ श्री जिनाय नमः ॥</div><h2>उपाय पर्ची</h2><div class="bh">निःशुल्क ज्योतिष परामर्श सेवा</div><p><b>नाम:</b> '+E(nm)+' &nbsp; <b>दिनांक:</b> '+td().split('-').reverse().join('/')+'</p>';
+ var tx='उपाय पर्ची — '+nm+' ('+td().split('-').reverse().join('/')+')\n';
+ sel.forEach(function(i){var u=UP[i],g=GS[i];h+='<div class="g1"><b>'+E(PL[i])+'</b><br>• वार: '+E(u[0])+'<br>• दान: '+E(u[1])+'<br>• सद्-आचरण: '+E(u[2])+'<br>• जैन पाठ: '+E(g.c)+'<br>• णमोकार जाप: '+E(g.nk)+' — '+E(g.cl)+' रंग का ध्यान, प्रतिदिन 1000 बार<br>• पूजन: '+E(g.pj)+'</div>';tx+='\n'+PL[i]+': वार '+u[0]+' · दान '+u[1]+' · '+u[2]+' · पाठ: '+g.c+' · जाप: '+g.nk+'\n'});
+ var x=$('s_x').value.trim();if(x){h+='<div class="g1"><b>विशेष परामर्श</b><br>'+E(x).replace(/\n/g,'<br>')+'</div>';tx+='\nविशेष परामर्श: '+x+'\n'}
+ h+='<p class="m" style="margin-top:10px">ये उपाय आस्था व परंपरा पर आधारित सामान्य सुझाव हैं; चिकित्सा, क़ानूनी या आर्थिक समस्या में उचित विशेषज्ञ की सलाह साथ रखें। सेवा निःशुल्क है।</p></div>';
+ $('slipwrap').innerHTML=h+'<button class="g" id="sp">🖨️ PDF / प्रिंट</button><button id="sw">WhatsApp पर भेजें</button>';
+ $('sp').onclick=function(){window.print()};
+ $('sw').onclick=function(){var m=ci!==''?(L[ci].m||'').replace(/\D/g,''):'';window.open('https://wa.me/'+(m?(m.length===10?'91'+m:m):'')+'?text='+encodeURIComponent(tx+'\n— निःशुल्क ज्योतिष सेवा'),'_blank')};
+ $('slipwrap').scrollIntoView({behavior:'smooth'})};
+/* --- संदेश --- */
+$('mt').value='जय जिनेन्द्र 🙏\nजैन पंचांग, कुंडली, मुहूर्त, वास्तु व उपाय की निःशुल्क जानकारी एवं परामर्श — पैसे के अभाव में कोई ज्योतिष से वंचित न रहे, यही भावना है।\n\nऐप: '+APP+'\n\n— विमल कुमार जैन';
+$('mw').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent($('mt').value),'_blank')};
+function cp(id){var t=$(id);t.select();try{document.execCommand('copy');alert('कॉपी हो गया')}catch(e){}}
+$('mc').onclick=function(){cp('mt')};$('mc2').onclick=function(){cp('mt2')};
+
+/* --- परामर्श (व्यावसायिक) --- */
+function cSel(keep){var L=ld(),v=keep||$('c_c').value;$('c_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');$('c_c').value=v}
+function dmy(x){return x?x.split('-').reverse().join('/'):''}
+function cFU(){var L=ld(),t=td(),a=[];L.forEach(function(c,i){if(c.st==='पूरा')return;var f=c.fu;(c.log||[]).forEach(function(g){if(g.f&&(!f||g.f>f))f=g.f});if(f)a.push({i:i,n:c.n,f:f})});a.sort(function(x,y){return x.f.localeCompare(y.f)});
+ $('fu').innerHTML=a.length?a.slice(0,15).map(function(x){var due=x.f<=t;return '<div class="cl'+(due?' fu':'')+'"><b>'+E(x.n)+'</b><span class="bd">'+(due?'आज/बीत चुका · ':'')+dmy(x.f)+'</span> <button class="s" data-fu="'+x.i+'">खोलें</button></div>'}).join(''):'<div class="m">कोई फ़ॉलो-अप तय नहीं।</div>'}
+
+function flHTML(c){var h='';if(c.ds)h+='<p class="m"><b>महादशा फल:</b> '+E(c.ds)+'</p>';(c.fl||[]).forEach(function(x){h+='<p class="m"><b>'+E(x[0])+':</b> '+E(x[1])+'</p>'});if(c.yg&&c.yg.length)h+='<p class="m"><b>योग:</b><br>'+c.yg.map(E).join('<br>')+'</p>';if(c.up&&c.up.length){h+='<p class="m"><b>उपाय (कुंडली के अनुसार):</b></p>';c.up.forEach(function(u){h+='<p class="m">• <b>'+E(u.p)+'</b> ('+E(u.w)+'): '+E(u.t)+'</p>'})}return h}
+
+/* --- भविष्य-पत्र: दशा-रेखा + गोचर (शनि, गुरु, राहु) --- */
+function fpBuild(c){var d=c.d.split('-').map(Number),tm=(c.t||'12:00').split(':').map(Number),ct=CT[c.c]||CT[1];
+ var K=W.buildKundli({y:d[0],mo:d[1],dd:d[2],hh:tm[0],mm:tm[1]||0,off:5.5,lat:ct[2],lon:ct[3],name:c.n,dob:c.d,tm:c.t||'',place:ct[0]}),V=W.vjEng,RH=V.RASHI_H,now=Date.now(),end=now+10*365.25*864e5,YR=function(ms){var x=new Date(ms);return pad(x.getMonth()+1)+'/'+x.getFullYear()},out=[];
+ out.push(['दशा-रेखा (विंशोत्तरी)',K.dasha.filter(function(m){return m.end>now&&m.start<end}).map(function(m){var a=m.subs.filter(function(x){return x.end>now&&x.start<end}).slice(0,12).map(function(x){return PL[x.lord]+' '+YR(Math.max(x.start,now))+'–'+YR(x.end)}).join(', ');return PL[m.lord]+' महादशा ('+YR(m.start)+'–'+YR(m.end)+'): '+(V.DASHA_T[m.lord]||'')+' | अंतर्दशाएँ: '+a}).join('\n')]);
+ var mr=K.P[1].r,GM={4:[2,5,7,9,11],6:[3,6,11],7:[3,6,10,11]},NM={4:'गुरु',6:'शनि',7:'राहु'},ev=[],jd0=now/864e5+2440587.5;
+ [4,6,7].forEach(function(pi){var last=null;for(var k=0;k<=120;k++){var t=jd0+k*15,r=Math.floor(W.allPlanets(t)[pi].lon/30)%12;if(r!==last){ev.push({pi:pi,r:r,ms:now+k*15*864e5,first:last===null});last=r}}});
+ var lines=[];[4,6,7].forEach(function(pi){var L=ev.filter(function(e){return e.pi===pi});L.forEach(function(e,i){var nx=L[i+1],h=((e.r-mr+12)%12)+1,ok=GM[pi].indexOf(h)>=0,ss=pi===6&&(h===12||h===1||h===2);lines.push(e.ms+'|'+NM[pi]+': '+RH[e.r]+' राशि में ('+(e.first?'अभी से':YR(e.ms)+' से')+(nx?' '+YR(nx.ms)+' तक':' आगे')+') — जन्म-चंद्र से '+['प्रथम','द्वितीय','तृतीय','चतुर्थ','पंचम','षष्ठ','सप्तम','अष्टम','नवम','दशम','एकादश','द्वादश'][h-1]+' भाव · '+(ss?'साढ़ेसाती का समय — धैर्य, नियम व सेवा-कार्य लाभकारी माने जाते हैं':(ok?'परंपरा के गोचर-नियम से अनुकूल':'सामान्य/मिश्रित')))})});
+ lines.sort();out.push(['गोचर (जन्म-चंद्र से, अगले 5 वर्ष)',lines.map(function(x){return x.split('|').slice(1).join('|')}).join('\n')]);
+ out.push(['नोट','गोचर के अनुकूल/सामान्य का आधार परंपरागत नियम है: गुरु चंद्र से 2,5,7,9,11; शनि 3,6,11; राहु 3,6,10,11 भाव में शुभ माना जाता है। ग्रह के वक्री होने पर वह थोड़े समय के लिए पिछली राशि में लौटता दिखता है; तारीख़ें लगभग (कुछ दिन आगे-पीछे) हैं। यह मार्गदर्शन है, निश्चित भविष्यवाणी नहीं।']);return out}
+$('c_fp').onclick=function(){var i=$('c_c').value,m=$('c_fps');if(i===''){m.textContent='पहले ग्राहक चुनें।';return}if(!ready){m.textContent='इंजन लोड हो रहा है, कुछ क्षण बाद दबाएँ।';return}var L=ld(),c=L[i];if(!c.d){m.textContent='जन्म-तारीख़ दर्ज नहीं है।';return}
+ try{c.fp=fpBuild(c);sv(L);m.textContent='✅ भविष्य-पत्र तैयार — नीचे इतिहास में देखें व रिपोर्ट में आएगा।';cLog()}catch(e){m.textContent='गणना नहीं हो सकी: '+e.message}};
+function fpHTML(c){return (c.fp||[]).map(function(x){return '<p class="m"><b>'+E(x[0])+':</b><br>'+E(x[1]).replace(/\n/g,'<br>')+'</p>'}).join('')}
+function cLog(){var L=ld(),i=$('c_c').value;if(i===''){$('c_log').innerHTML='<div class="m">ग्राहक चुनें।</div>';return}var c=L[i];
+ var h=c.ks?'<div class="cl"><b>कुंडली सार</b><div class="m">'+E(c.ks)+(c.ss?'<br>⚠️ '+E(c.ss):'')+'</div>'+(c.fl?'<details><summary class="m">📖 कुंडली से फलादेश, योग व उपाय देखें</summary>'+flHTML(c)+'</details>':'')+(c.fp?'<details><summary class="m">🔭 भविष्य-पत्र (10 वर्ष) देखें</summary>'+fpHTML(c)+'</details>':'')+'</div>':'';
+ if(!c.ks&&c.fp)h+='<div class="cl"><details><summary class="m">🔭 भविष्य-पत्र (10 वर्ष) देखें</summary>'+fpHTML(c)+'</details></div>';
+ h+=(c.log||[]).slice().reverse().map(function(g,k){var idx=(c.log.length-1-k);return '<div class="cl"><b>'+dmy(g.d)+' · '+E(g.tp)+'</b>'+(g.f?'<span class="bd">फ़ॉलो-अप '+dmy(g.f)+'</span>':'')+'<div class="m">'+(g.q?'❓ '+E(g.q)+'<br>':'')+(g.a?'🔎 '+E(g.a)+'<br>':'')+(g.u?'🙏 '+E(g.u):'')+'</div><button class="s r" data-ld="'+idx+'">हटाएँ</button></div>'}).join('')||'<div class="m">अभी कोई परामर्श दर्ज नहीं।</div>';
+ $('c_log').innerHTML=h}
+$('c_c').onchange=function(){$('c_ks').textContent='';cLog()};
+$('c_dt').value=td();
+$('fu').onclick=function(e){var b=e.target.closest('button[data-fu]');if(!b)return;$('c_c').value=b.getAttribute('data-fu');cLog()};
+$('c_k').onclick=function(){var i=$('c_c').value;if(i===''){$('c_ks').textContent='पहले ग्राहक चुनें।';return}if(!ready){$('c_ks').textContent='इंजन लोड हो रहा है, कुछ क्षण बाद दबाएँ।';return}
+ var L=ld(),c=L[i];if(!c.d){$('c_ks').textContent='इस ग्राहक की जन्म-तारीख़ दर्ज नहीं है।';return}
+ try{var d=c.d.split('-').map(Number),tm=(c.t||'12:00').split(':').map(Number),ct=CT[c.c]||CT[1];
+  var K=W.buildKundli({y:d[0],mo:d[1],dd:d[2],hh:tm[0],mm:tm[1]||0,off:5.5,lat:ct[2],lon:ct[3],name:c.n,dob:c.d,tm:c.t||'',place:ct[0]});
+  var RH=W.vjEng.RASHI_H,NH=W.vjEng.NAK_H,now=Date.now(),mh=K.dasha.filter(function(x){return x.start<=now&&now<x.end})[0],an=mh&&mh.subs.filter(function(x){return x.start<=now&&now<x.end})[0];
+  var fy=function(ms){return new Date(ms).getFullYear()};
+  var t='लग्न: '+RH[K.ascR]+' · चंद्र राशि: '+RH[K.P[1].r]+' · नक्षत्र: '+NH[K.P[1].n]+' (पद '+K.P[1].pd+')'+(c.t?'':' · (जन्म-समय नहीं दिया, लग्न अनुमानित)')+(mh?' · चल रही महादशा: '+PL[mh.lord]+' ('+fy(mh.start)+'–'+fy(mh.end)+')'+(an?', अंतर्दशा: '+PL[an.lord]:''):'');
+  c.ks=t;
+  var V=W.vjEng,SS={kSade1:'साढ़ेसाती — पहला चरण',kSade2:'साढ़ेसाती — दूसरा चरण (चंद्र पर शनि)',kSade3:'साढ़ेसाती — तीसरा चरण',kDh4:'शनि की ढैया (चंद्र से चतुर्थ)',kDh8:'शनि की ढैया (चंद्र से अष्टम)'},ssk=W.sadeSatiKey(K);
+  c.fl=W.phalLines(K).map(function(x){return [x[0],x[1]]});c.yg=W.yogasOf(K);c.ss=SS[ssk]||'';
+  var lords=[],add=function(l,why){if(l==null)return;for(var q=0;q<lords.length;q++)if(lords[q][0]===l){if(lords[q][1].indexOf(why)<0)lords[q][1]+=' · '+why;return}lords.push([l,why])};
+  if(mh){add(mh.lord,'चल रही महादशा');c.ds=V.DASHA_T[mh.lord]||''}if(an)add(an.lord,'चल रही अंतर्दशा');
+  [0,1,2,3,4,5,6].forEach(function(i){if(V.DEBIL[i]===K.P[i].r)add(i,'जन्म-कुंडली में नीच राशि')});
+  if(ssk==='kSade1'||ssk==='kSade2'||ssk==='kSade3'||ssk==='kDh4'||ssk==='kDh8')add(6,'शनि की साढ़ेसाती/ढैया');
+  c.up=lords.slice(0,5).map(function(x){var u=UP[x[0]],g=GS[x[0]];return {p:PL[x[0]],w:x[1],t:'वार: '+u[0]+' · दान: '+u[1]+' · सद्-आचरण: '+u[2]+' · जैन पाठ: '+g.c+' · णमोकार जाप: '+g.nk+' ('+g.cl+' रंग का ध्यान, प्रतिदिन 1000 बार) · पूजन: '+g.pj}});
+  sv(L);$('c_ks').textContent=t;cLog()}catch(e){$('c_ks').textContent='गणना नहीं हो सकी — जन्म-विवरण जाँचें।'}};
+$('c_add').onclick=function(){var i=$('c_c').value;if(i===''){$('c_msg').textContent='ग्राहक चुनें';return}var q=$('c_q').value.trim(),a=$('c_a').value.trim(),u=$('c_u').value.trim();if(!q&&!a&&!u){$('c_msg').textContent='कुछ लिखें';return}
+ var L=ld(),c=L[i];(c.log=c.log||[]).push({d:$('c_dt').value||td(),tp:$('c_tp').value,q:q,a:a,u:u,f:$('c_f').value});if(c.st==='नया')c.st='परामर्श दिया';sv(L);['c_q','c_a','c_u','c_f'].forEach(function(x){$(x).value=''});$('c_msg').textContent='✅ सहेजा गया';cLog();cFU();R()};
+$('c_log').onclick=function(e){var b=e.target.closest('button[data-ld]');if(!b)return;if(!confirm('यह परामर्श हटाएँ?'))return;var L=ld(),c=L[$('c_c').value];c.log.splice(+b.getAttribute('data-ld'),1);sv(L);cLog();cFU()};
+$('c_rep').onclick=function(){var i=$('c_c').value;if(i===''){alert('ग्राहक चुनें');return}var c=ld()[i];
+ var h='<div id="slip"><div class="bh">॥ श्री जिनाय नमः ॥</div><h2>परामर्श रिपोर्ट</h2><div class="bh">निःशुल्क ज्योतिष परामर्श सेवा</div><p><b>नाम:</b> '+E(c.n)+(c.d?' &nbsp; <b>जन्म:</b> '+dmy(c.d)+(c.t?' '+E(c.t):'')+' &nbsp; <b>स्थान:</b> '+E((CT[c.c]||[''])[0]):'')+'</p>'+(c.ks?'<div class="g1"><b>कुंडली सार</b><br>'+E(c.ks)+(c.ss?'<br>⚠️ '+E(c.ss):'')+'</div>':'')+(c.fl?'<div class="g1"><b>कुंडली से फलादेश, योग व उपाय</b>'+flHTML(c).replace(/class="m"/g,'')+'</div>':'')+(c.fp?'<div class="g1"><b>भविष्य-पत्र (अगले 10 वर्ष)</b>'+fpHTML(c).replace(/class="m"/g,'')+'</div>':'');
+ (c.log||[]).forEach(function(g){h+='<div class="g1"><b>'+dmy(g.d)+' — '+E(g.tp)+'</b>'+(g.q?'<br>प्रश्न: '+E(g.q):'')+(g.a?'<br>संकेत: '+E(g.a):'')+(g.u?'<br>उपाय: '+E(g.u):'')+(g.f?'<br><i>अगला फ़ॉलो-अप: '+dmy(g.f)+'</i>':'')+'</div>'});
+ h+='<p class="m" style="margin-top:10px">ये संकेत परंपरागत गणना व आस्था पर आधारित सामान्य सुझाव हैं, किसी फल की गारंटी नहीं। चिकित्सा, क़ानूनी या आर्थिक विषय में विशेषज्ञ की सलाह साथ रखें। सेवा निःशुल्क है।</p></div><button class="g" id="sp2">🖨️ PDF / प्रिंट</button>';
+ $('slipwrap').innerHTML=h;$('sp2').onclick=function(){window.print()};$('slipwrap').scrollIntoView({behavior:'smooth'})};
+
+/* --- कुंडली मिलान (कारण व उपाय सहित) --- */
+var MK='vj_seva_mil';function mLd(){try{return JSON.parse(localStorage.getItem(MK))||[]}catch(e){return []}}
+function mSel(){var L=ld(),o='<option value="">— '+'ग्राहक'+' —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');var g=$('m_g').value,b=$('m_b').value;$('m_g').innerHTML=o.replace('— ग्राहक —','— वर —');$('m_b').innerHTML=o.replace('— ग्राहक —','— कन्या —');$('m_g').value=g;$('m_b').value=b}
+function mHist(){var H=mLd();$('m_hist').innerHTML=H.length?'<div class="m" style="margin-top:8px"><b>पहले के मिलान</b></div>'+H.slice().reverse().slice(0,10).map(function(h,k){var idx=H.length-1-k;return '<div class="cl"><b>'+E(h.g)+' ⇄ '+E(h.b)+'</b><span class="bd">'+E(h.sc)+'</span><span class="bd">'+dmy(h.d)+'</span><br><button class="s" data-mv="'+idx+'">देखें</button><button class="s r" data-md="'+idx+'">हटाएँ</button></div>'}).join(''):''}
+function mRender(h){$('m_res').innerHTML='<div class="cl"><b>'+E(h.g)+' ⇄ '+E(h.b)+'</b><span class="bd">'+E(h.sc)+'</span><div class="m">'+h.html+'</div></div><button class="g" id="m_pr">🖨️ मिलान रिपोर्ट (PDF / प्रिंट)</button>';
+ $('m_pr').onclick=function(){$('slipwrap').innerHTML='<div id="slip"><div class="bh">॥ श्री जिनाय नमः ॥</div><h2>कुंडली मिलान रिपोर्ट</h2><div class="bh">निःशुल्क ज्योतिष परामर्श सेवा</div><p><b>वर:</b> '+E(h.g)+' &nbsp; <b>कन्या:</b> '+E(h.b)+' &nbsp; <b>दिनांक:</b> '+dmy(h.d)+'</p>'+h.html+'<p class="m" style="margin-top:10px">गुण-मिलान परंपरागत सूचक है, विवाह का एकमात्र आधार नहीं; परिवार की सहमति, स्वभाव व स्वास्थ्य पर भी विचार करें। उपाय आस्था व परंपरा पर आधारित सामान्य सुझाव हैं। सेवा निःशुल्क है।</p></div><button class="g" id="sp3">🖨️ PDF / प्रिंट</button>';$('sp3').onclick=function(){window.print()};$('slipwrap').scrollIntoView({behavior:'smooth'})}}
+$('m_go').onclick=function(){var gi=$('m_g').value,bi=$('m_b').value,m=$('m_msg');if(gi===''||bi===''||gi===bi){m.textContent='वर व कन्या दो अलग ग्राहक चुनें।';return}if(!ready){m.textContent='इंजन लोड हो रहा है, कुछ क्षण बाद दबाएँ।';return}
+ var L=ld(),g=L[gi],b=L[bi];if(!g.d||!b.d){m.textContent='दोनों की जन्म-तारीख़ दर्ज होनी चाहिए।';return}
+ try{var d=W.document;d.body.classList.remove('vjhm');d.getElementById('tab-b').click();
+  var S=function(id,v){var e=d.getElementById(id);if(e){e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}},U=function(k,c){S(k+'_name',c.n);S(k+'_date',c.d);var u=d.getElementById(k+'_unk');if(u){u.checked=!c.t;u.dispatchEvent(new Event('change',{bubbles:true}))}if(c.t)S(k+'_time',c.t);S(k+'_place',String(c.c));S(k+'_off','5.5')};
+  U('bg',g);U('bb',b);d.getElementById('go2').click();
+  var r=d.getElementById('result2'),pk=r.querySelectorAll('.pk');if(!pk.length){m.textContent='मिलान नहीं निकल सका — जन्म-विवरण जाँचें।';return}
+  var T=function(e){return e?E((e.textContent||'').replace(/\s+/g,' ').trim()):''},h='';
+  var lf=function(e){return [].filter.call(e.querySelectorAll('*'),function(x){return !x.children.length&&(x.textContent||'').trim()}).map(function(x){return x.textContent.trim()})};
+  var rw=lf(r.querySelector('.ring-wrap')||r),tot=rw[0]||'',vd=rw[2]||'';
+  h+='<p><b>कुल: '+E(tot)+' / 36 — '+E(vd)+'</b></p>';
+  var pr=r.querySelector('.pair');if(pr){[].forEach.call(pr.children,function(x){h+='<p>'+lf(x).map(E).join(' · ')+'</p>'})}
+  [].forEach.call(r.querySelectorAll('.dosha'),function(e){h+='<p>'+[].map.call(e.children.length?e.children:[e],T).join('<br>')+'</p>'});
+  [].forEach.call(pk,function(e){var z=e.querySelector('h4'),v=e.querySelector('.vs'),dv=[].filter.call(e.children,function(x){return x.tagName==='DIV'&&x.className===''})[0],up=e.querySelector('.up');h+='<p><b>'+T(z)+'</b>'+(v?' <i>('+T(v)+')</i>':'')+'<br><b>कारण:</b> '+T(dv)+(up?'<br><b>उपाय:</b> '+T(up):'')+'</p>'});
+  [].forEach.call(r.querySelectorAll(':scope > .res-card > .mg, :scope > .res-card > .par'),function(e){h+='<p>'+[].map.call(e.children,T).join('<br>')+'</p>'});
+  var ov=r.querySelector('.phal .ov');if(ov)h+='<p><b>समग्र:</b> '+T(ov)+'</p>';
+  var tx=[tot];
+  var rec={g:g.n,b:b.n,d:td(),sc:(tx[0]||'')+'/36',html:h},H=mLd();H.push(rec);try{localStorage.setItem(MK,JSON.stringify(H.slice(-30)))}catch(e){}
+  m.textContent='✅ मिलान तैयार';mRender(rec);mHist()}catch(e){m.textContent='मिलान नहीं निकल सका।'}};
+$('m_hist').onclick=function(e){var b=e.target.closest('button');if(!b)return;var H=mLd();if(b.getAttribute('data-mv')!==null)mRender(H[+b.getAttribute('data-mv')]);if(b.getAttribute('data-md')!==null&&confirm('यह मिलान हटाएँ?')){H.splice(+b.getAttribute('data-md'),1);localStorage.setItem(MK,JSON.stringify(H));mHist()}};
+
+/* सशुल्क सेवा: दर, UPI, ऑर्डर-रजिस्टर */
+var PK='vj_seva_pay';
+var PDR=[['पूरी कुंडली रिपोर्ट (PDF)',501],['कुंडली मिलान रिपोर्ट',301],['वार्षिक फलादेश / भविष्य-पत्र',501],['व्यक्तिगत मुहूर्त',251],['वास्तु परामर्श रिपोर्ट',1100]];
+function pL(){try{var o=JSON.parse(localStorage.getItem(PK));if(o&&o.rates){if(!o.rates.some(function(r){return r[1]>0}))o.rates=PDR.map(function(r){return r.slice()});return o}}catch(e){}return {upi:'',pn:'',rates:PDR.map(function(r){return r.slice()}),orders:[]}}
+function pS(o){try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){alert('सहेजना विफल')}}
+function pT(){var n=new Date(Date.now()+19800000);return n.toISOString().slice(0,10)}
+function pFd(k){var a=String(k||'').split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:''}
+function pRates(){var o=pL();$('pd_u').value=o.upi||'';$('pd_p').value=o.pn||'';
+ $('pd_r').innerHTML=o.rates.map(function(r,i){return '<div style="display:flex;gap:6px"><input data-i="'+i+'" data-k="n" value="'+E(r[0])+'" style="flex:3"><input data-i="'+i+'" data-k="a" value="'+(r[1]||'')+'" placeholder="₹" inputmode="numeric" style="flex:1"><button data-del="'+i+'" class="r">✕</button></div>'}).join('');}
+function pRd(){var o=pL();o.upi=$('pd_u').value.trim();o.pn=$('pd_p').value.trim();var R=[];[].forEach.call(document.querySelectorAll('#pd_r input'),function(x){var i=+x.getAttribute('data-i');R[i]=R[i]||['',0];if(x.getAttribute('data-k')==='n')R[i][0]=x.value.trim();else R[i][1]=Number(x.value.replace(/\D/g,''))||0});o.rates=R.filter(function(r){return r&&r[0]});return o}
+$('pd_ra').onclick=function(){var o=pRd();o.rates.push(['नई सेवा',0]);pS(o);pRates();pSel()};
+$('pd_sv').onclick=function(){pS(pRd());pRates();pSel();alert('सहेज लिया')};
+$('pd_r').onclick=function(e){var b=e.target.closest('button[data-del]');if(!b)return;var o=pRd();o.rates.splice(+b.getAttribute('data-del'),1);pS(o);pRates();pSel()};
+function pSel(){var o=pL(),L=ld();$('pd_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
+ $('pd_s').innerHTML=o.rates.map(function(r,i){return '<option value="'+i+'">'+E(r[0])+(r[1]?' — ₹'+r[1]:'')+'</option>'}).join('');pAmt()}
+function pAmt(){var o=pL(),r=o.rates[+$('pd_s').value];if(r&&r[1])$('pd_a').value=r[1]}
+$('pd_s').onchange=pAmt;
+$('pd_c').onchange=function(){var L=ld(),c=L[$('pd_c').value];if(c){$('pd_n').value=c.n||'';$('pd_m').value=c.m||''}};
+$('pd_add').onclick=function(){var o=pL(),r=o.rates[+$('pd_s').value],n=$('pd_n').value.trim(),a=Number($('pd_a').value.replace(/\D/g,''))||0;
+ if(!n||!r){alert('नाम व सेवा चुनें');return}if(!a){alert('राशि भरें');return}
+ o.orders.unshift({d:pT(),n:n,m:$('pd_m').value.replace(/\D/g,''),s:r[0],a:a,p:0});pS(o);$('pd_n').value='';$('pd_m').value='';$('pd_c').value='';pList()};
+function pWa(m,tx){m=(m||'').replace(/\D/g,'');window.open('https://wa.me/'+(m?(m.length===10?'91'+m:m):'')+'?text='+encodeURIComponent(tx),'_blank')}
+function pList(){var o=pL(),mo=pT().slice(0,7),got=0,due=0,gm=0;
+ o.orders.forEach(function(x){if(x.p){got+=x.a;if((x.pd||x.d).slice(0,7)===mo)gm+=x.a}else due+=x.a});
+ $('pd_t').innerHTML='कुल प्राप्त: <b>₹'+got+'</b> · इस माह प्राप्त: <b>₹'+gm+'</b> · बाकी: <b>₹'+due+'</b> · ऑर्डर: '+o.orders.length;
+ $('pd_l').innerHTML=o.orders.length?o.orders.map(function(x,i){return '<div class="cl'+(x.p?'':' fu')+'"><b>'+E(x.n)+'</b><span class="bd">'+(x.p?'✅ मिला':'⏳ बाकी')+'</span><div class="m">'+E(x.s)+' · ₹'+x.a+' · '+pFd(x.d)+(x.p?' · मिला '+pFd(x.pd):'')+'</div><div>'+(x.p?'<button data-a="rc" data-i="'+i+'">🧾 रसीद भेजें</button>':'<button class="g" data-a="rq" data-i="'+i+'">💬 भुगतान माँगें</button><button data-a="ok" data-i="'+i+'">✅ भुगतान मिला</button>')+'<button class="r" data-a="dl" data-i="'+i+'">हटाएँ</button></div></div>'}).join(''):'<div class="m">अभी कोई ऑर्डर नहीं।</div>'}
+$('pd_l').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)return;var o=pL(),i=+b.getAttribute('data-i'),x=o.orders[i],a=b.getAttribute('data-a');if(!x)return;
+ if(a==='ok'){x.p=1;x.pd=pT();pS(o);pList()}
+ else if(a==='dl'){if(confirm('यह ऑर्डर हटाएँ?')){o.orders.splice(i,1);pS(o);pList()}}
+ else if(a==='rq'){if(!o.upi){alert('पहले ऊपर अपनी UPI ID भरकर सहेजें');return}
+  var link='upi://pay?pa='+encodeURIComponent(o.upi)+'&pn='+encodeURIComponent(o.pn||'')+'&am='+x.a+'&cu=INR&tn='+encodeURIComponent(x.s);
+  pWa(x.m,'जय जिनेन्द्र '+x.n+' जी 🙏\n\nआपकी "'+x.s+'" तैयार करने हेतु सेवा-शुल्क: ₹'+x.a+'\n\nUPI ID: '+o.upi+(o.pn?' ('+o.pn+')':'')+'\nसीधे भुगतान (मोबाइल पर): '+link+'\n\nभुगतान के बाद स्क्रीनशॉट भेज दीजिए। भुगतान की पुष्टि होते ही रिपोर्ट भेज दी जाएगी।\n— विमल कुमार जैन, अधिवक्ता')}
+ else if(a==='rc'){pWa(x.m,'जय जिनेन्द्र '+x.n+' जी 🙏\n\n🧾 भुगतान रसीद\nसेवा: '+x.s+'\nराशि: ₹'+x.a+'\nप्राप्ति की तारीख़: '+pFd(x.pd)+'\n\nधन्यवाद। आपकी रिपोर्ट शीघ्र भेजी जा रही है।\n— विमल कुमार जैन, अधिवक्ता')}};
+pRates();pSel();pList();
+
+/* बैकअप / वापसी */
+function bkKeys(){var k=[];for(var i=0;i<localStorage.length;i++){var n=localStorage.key(i);if(/^vj_seva/.test(n)&&n!=='vj_seva_bk')k.push(n)}return k}
+function bkNote(){var t='';try{t=localStorage.getItem('vj_seva_bk')||''}catch(e){}$('bk_m').textContent=(t?'आख़िरी बैकअप: '+t:'अभी तक बैकअप नहीं लिया।')+' डेटा इसी फ़ोन के ब्राउज़र में रहता है; हर कुछ दिन में बैकअप लेकर फ़ाइल सुरक्षित रखें।'}
+$('bk_d').onclick=function(){var o={app:'vj_seva',ver:1,at:new Date().toISOString(),data:{}};bkKeys().forEach(function(k){o.data[k]=localStorage.getItem(k)});
+ var n=new Date(Date.now()+19800000),st=n.toISOString().slice(0,10),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='seva_backup_'+st+'.json';document.body.appendChild(a);a.click();a.remove();
+ try{localStorage.setItem('vj_seva_bk',st+' '+n.toISOString().slice(11,16))}catch(e){}bkNote()};
+$('bk_r').onclick=function(){$('bk_f').click()};
+$('bk_f').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=='vj_seva'||!o.data)throw 0;var ks=Object.keys(o.data).filter(function(k){return /^vj_seva/.test(k)&&k!=='vj_seva_bk'});if(!ks.length)throw 0;
+  if(!confirm('इस फ़ाइल का डेटा ('+ks.length+' भाग) वापस डालें? इस फ़ोन का मौजूदा ग्राहक/ऑर्डर-डेटा इससे बदल जाएगा।'))return;
+  ks.forEach(function(k){localStorage.setItem(k,o.data[k])});alert('बैकअप वापस आ गया। पेज फिर खुलेगा।');location.reload()}catch(e){alert('यह सही बैकअप-फ़ाइल नहीं है')}};r.readAsText(f)};
+bkNote();
+mSel();mHist();cSel();cFU();R();loadEng();
+</script></body></html>

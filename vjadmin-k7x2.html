@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="vjadmin.webmanifest"><link rel="icon" href="icon-192.png"><title>मास्टर एडमिन</title><meta name="theme-color" content="#6b1c28">
+<style>
+body{margin:0;background:#fbf0d4;font-family:"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#3a1a1f}
+header{background:#6b1c28;color:#ffd978;padding:12px 14px;font-weight:700;font-size:18px}
+main{max-width:560px;margin:auto;padding:10px}
+.c{background:#fff;border:1px solid #d9c38a;border-radius:12px;padding:10px;margin:10px 0}
+h3{margin:0 0 8px;color:#6b1c28;font-size:16px}
+button,a.d{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:9px 12px;margin:3px;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}
+button.g{background:#2e7d32;color:#fff}button.r{background:#c62828;color:#fff}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin:4px 0}
+img{width:100%;border-radius:8px}
+.u{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:6px 0}.u b{flex:1;font-size:16px}
+.sw{min-width:92px}.m{font-size:13px;color:#6b4a1d;margin-top:6px;white-space:pre-wrap}
+#lock{max-width:420px;margin:60px auto}
+.nw{background:#c62828;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:4px;animation:nwb 1.2s infinite}@keyframes nwb{50%{opacity:.45}}
+</style></head><body>
+<div id="lock" class="c" style="display:none"><h3 id="lt">🔐 पासवर्ड</h3><input id="pw" type="password" placeholder="पासवर्ड"><button class="g" id="lg">खोलें</button><div class="m" id="lm"></div></div>
+<div id="app" style="display:none">
+<header>🛠️ मास्टर एडमिन — वरहिया पंचांग</header><main>
+
+<div class="c" style="border:2px solid #6b1c28"><h3>🙏 निःशुल्क ज्योतिष सेवा — कार्यालय</h3><div class="m">ग्राहक रजिस्टर + फ़ॉलो-अप · कुंडली/मिलान/मुहूर्त आदि सीधे यहीं · कुंडली PDF · उपाय पर्ची · सेवा-संदेश</div><div><a class="d" href="seva.html" style="background:#2e7d32;color:#fff">🙏 कार्यालय खोलें</a></div></div>
+
+<div class="c"><h3>🖼️ आज का जैन पोस्टर</h3><img id="p" alt="">
+<div><button class="g" id="wa">WhatsApp पर भेजें</button><a class="d" id="dl" download="jain_panchang.png">डाउनलोड</a><button id="ins" class="g" style="display:none">📲 ऐप इंस्टॉल</button></div>
+<div><button class="g" id="pwa">📄 PDF (बालक-लिंक वाली) WhatsApp पर भेजें</button><a class="d" id="pdl" href="daily/common/jain_panchang.pdf" download="jain_panchang.pdf">PDF डाउनलोड</a></div>
+<div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
+<div class="m" id="pm"></div></div>
+
+<div class="c"><h3>🖼️ कल का जैन पोस्टर</h3><img id="pt" alt=""><div class="m" id="ptm"></div>
+<div><button class="g" id="twa">WhatsApp पर भेजें</button><a class="d" id="tdl" download="jain_panchang_kal.png">डाउनलोड</a></div></div>
+
+<div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div><div style="margin-top:10px;border-top:1px solid #e3d3ad;padding-top:8px"><div class="m">अभी सबको सूचना भेजें (दबाने पर पूछेगा):</div>
+<button class="g" data-wf="daily-push.yml" data-n="जैन तिथि + राशिफल">📿 जैन तिथि + राशिफल</button><button class="g" data-wf="daily-personality-push.yml" data-n="आज की आदत (व्यक्तित्व-विकास)">🌟 आज की आदत</button><button class="g" data-wf="jain-poster.yml" data-n="नया पोस्टर बनाकर पोस्टर-सूचना">🖼️ पोस्टर + सूचना</button>
+<div class="m" id="wfm"></div></div></div>
+
+<div class="c" id="gcard"><h3>🪐 ग्रह-गोचर समाचार</h3><div class="m">आने वाली ग्रह-चाल चुनें; समाचार, पोस्टर और सूचना तैयार होगी। (समय भारतीय; पंचांगों में कुछ घंटे आगे-पीछे मिल सकता है।)</div>
+<select id="gsel" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select>
+<textarea id="gtx" rows="12" style="width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #c9a15a;border-radius:8px"></textarea>
+<div><button class="g" id="gcp">📋 कॉपी</button><button class="g" id="gwa">📤 WhatsApp</button><button class="g" id="gpo">🖼️ पोस्टर बनाएँ</button><button class="g" id="gps">🔔 सूचना भेजें</button></div>
+<img id="gim" alt="" style="display:none;width:100%;margin-top:8px;border-radius:8px"><div id="gdl"></div><div class="m" id="gm"></div></div>
+
+<div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div id="smp"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
+
+<div class="c"><h3>📅 आज के पर्व व आगामी पर्व</h3><div id="pvt"></div><div id="pvn"></div><div id="pvc"></div><div class="m" id="pvm"></div></div>
+
+<div class="c"><h3>📿 णमोकार जाप — आज की गिनती</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="jpn">0</div><div class="m" id="jpt"></div><div><button class="g" id="jp1">+1 माला (108)</button><button id="jpm">−1</button><button id="jpr">आज की गिनती शून्य</button></div><div id="jpd" style="margin-top:6px"></div></div>
+
+<div class="c"><h3>↕️ ऐप के मेन्यू का क्रम</h3><div class="m">⬆️⬇️ से कार्ड ऊपर-नीचे करें। पहले "इस डिवाइस में लागू करें" से अपने ऐप में देखें; ठीक लगे तो "सबके लिए प्रकाशित करें" दबाएँ।</div><div id="mo_l"></div><div><button class="g" id="mo_me">📱 इस डिवाइस में लागू करें</button><button id="mo_mr">इस डिवाइस का क्रम हटाएँ</button></div><div><button class="g" id="mo_pub">📢 सबके लिए प्रकाशित करें</button><button class="r" id="mo_rs">सबके लिए डिफ़ॉल्ट क्रम</button></div><div class="m" id="mo_s"></div><details style="margin-top:6px"><summary class="m">प्रकाशित करने हेतु GitHub टोकन (एक बार)</summary><div class="m">GitHub → Settings → Developer settings → Fine-grained tokens → केवल "varahiya-kundli" रिपॉज़िटरी चुनें, अनुमति: Contents = Read and write। टोकन केवल इसी डिवाइस में रहेगा; किसी को न दें।</div><input id="mo_t" type="password" placeholder="GitHub टोकन"><button id="mo_ts">टोकन सहेजें</button><button id="mo_td">टोकन हटाएँ</button></details></div>
+
+<div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
+
+<div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
+<div class="c"><h3>➕ पोस्टर में नया अवसर जोड़ें</h3>
+<input id="oe" placeholder="इमोजी (जैसे 🎂)" maxlength="4"><input id="on" placeholder="अवसर का नाम">
+<input id="ot1" placeholder="शीर्षक पंक्ति 1 (छोटी)"><input id="ot2" placeholder="शीर्षक पंक्ति 2 (बड़ी, सुनहरी)">
+<textarea id="om" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin-top:6px" placeholder="संदेश (2 पंक्तियाँ, Enter से नई पंक्ति)"></textarea>
+<button class="r" id="oadd">+ अवसर जोड़ें</button><div id="ol"></div><button class="g" id="osv">💾 सहेजें (पोस्टर मेकर में जुड़ जाएगा)</button><div class="m" id="osm"></div></div>
+<div class="c"><h3>👥 उपयोगकर्ता चालू / बंद</h3>
+<div class="m">मोबाइल नंबर जोड़ें। "बंद" वाले नंबर के लिए ऐप रुक जाएगा, "चालू" करते ही फिर खुलेगा।</div>
+<input id="nn" inputmode="numeric" placeholder="10 अंक का मोबाइल नंबर"><button class="r" id="add">+ बंद सूची में जोड़ें</button>
+<div id="ul"></div>
+<label style="font-size:13px">रोक के समय दिखने वाला संदेश (खाली = सामान्य)</label><textarea id="msg" rows="2"></textarea>
+<button class="g" id="sv">💾 सहेजें (सबके लिए लागू)</button><div class="m" id="sm"></div></div>
+
+<div class="c"><h3>⚙️ सेटिंग</h3>
+<div class="m">सहेजने के लिए GitHub टोकन चाहिए (एक बार डालें, सिर्फ़ इसी फ़ोन में रहेगा)।</div>
+<input id="tk" type="password" placeholder="GitHub टोकन (github_pat_...)"><button id="tks">टोकन रखें</button>
+<button id="np">पासवर्ड बदलें</button><button id="lo">बाहर निकलें</button></div>
+</main></div>
+
+<script>
+var REPO='vimalshubham3-tech/varahiya-kundli',$=function(i){return document.getElementById(i)},LS=localStorage;
+function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('vj|'+s)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+function boot(){var h=LS.getItem('vjadm_h');if(sessionStorage.getItem('vjadm_ok')==='1'&&h){open_();return}
+ $('lock').style.display='block';$('lt').textContent=h?'🔐 पासवर्ड डालें':'🔐 नया पासवर्ड बनाएँ (पहली बार)';
+ $('lg').onclick=function(){var v=$('pw').value;if(v.length<4){$('lm').textContent='कम से कम 4 अक्षर।';return}
+  sha(v).then(function(x){if(!h){LS.setItem('vjadm_h',x);sessionStorage.setItem('vjadm_ok','1');open_()}else if(x===h){sessionStorage.setItem('vjadm_ok','1');open_()}else $('lm').textContent='गलत पासवर्ड।'})}}
+$('np')&&0;
+function open_(){$('lock').style.display='none';$('app').style.display='block';LS.setItem('vj_admin','1');init()}
+$('lo').onclick=function(){sessionStorage.removeItem('vjadm_ok');location.reload()};
+$('np').onclick=function(){LS.removeItem('vjadm_h');sessionStorage.removeItem('vjadm_ok');location.reload()};
+
+var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
+var base='daily/common/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png';
+var tn=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000+86400000),tu='daily/common/jain_panchang_'+tn.getFullYear()+'-'+z(tn.getMonth()+1)+'-'+z(tn.getDate())+'.png';
+function initT(){var p=$('pt');p.onerror=function(){p.style.display='none';$('ptm').textContent='कल का पोस्टर अभी बना नहीं है। ऊपर "पोस्टर अभी नया बनाएँ" दबाने पर आज का बनेगा; कल का सुबह अपने समय पर बन जाएगा।'};p.src=tu+'?t='+Date.now();$('tdl').href=tu;
+ $('twa').onclick=function(){fetch(tu,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang_kal.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('ptm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})}}
+function init(){var p=$('p');p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u+'?t='+Date.now();$('dl').href=u};p.src=u+'?t='+Date.now();$('dl').href=u;
+ $('pwa').onclick=function(){fetch('daily/common/jain_panchang.pdf',{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.pdf',{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('pm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — PDF डाउनलोड दबाकर WhatsApp में भेजें।'})};
+ $('wa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('pm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+ initT();loadBL()}
+var ev=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('ins').style.display='inline-block'});
+$('ins').onclick=function(){if(ev){ev.prompt();ev=null}};
+
+var BL={numbers:[],msg:'',contact:'99770 04518'},SHA=null;
+function tok(){return LS.getItem('vjadm_t')||''}
+$('tks').onclick=function(){var v=$('tk').value.trim();if(v){LS.setItem('vjadm_t',v);$('tk').value='';$('sm').textContent='टोकन रख लिया।'}};
+function gh(path,opt){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'},opt.headers||{});return fetch('https://api.github.com/repos/'+REPO+path,opt)}
+function loadBL(){fetch('blocked.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){BL=j;BL.numbers=j.numbers||[];$('msg').value=j.msg||'';draw()}).catch(function(){draw()})}
+function draw(){var h='';if(!BL.numbers.length)h='<div class="m">अभी कोई बंद नहीं है — सब चालू हैं।</div>';
+ BL.numbers.forEach(function(x,i){h+='<div class="u"><b>'+x+'</b><span style="color:#c62828">बंद</span><button class="g sw" data-i="'+i+'">चालू करें</button></div>'});$('ul').innerHTML=h;
+ [].forEach.call($('ul').querySelectorAll('button'),function(b){b.onclick=function(){BL.numbers.splice(+b.dataset.i,1);draw();$('sm').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}})}
+$('add').onclick=function(){var v=$('nn').value.replace(/\D/g,'').slice(-10);if(v.length!==10){$('sm').textContent='10 अंक का नंबर डालें।';return}
+ if(BL.numbers.indexOf(v)<0)BL.numbers.push(v);$('nn').value='';draw();$('sm').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
+$('sv').onclick=function(){if(!tok()){$('sm').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
+ $('sm').textContent='सहेज रहा हूँ…';
+ gh('/contents/blocked.json').then(function(r){return r.json()}).then(function(f){
+  var body={numbers:BL.numbers,msg:$('msg').value.trim(),contact:BL.contact||'99770 04518'};
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(body))));
+  return gh('/contents/blocked.json',{method:'PUT',body:JSON.stringify({message:'admin: update block list',content:b64,sha:f.sha,branch:'main'})})})
+ .then(function(r){$('sm').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में सबके फ़ोन पर लागू।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('sm').textContent='❌ नेटवर्क समस्या।'})};
+$('gen').onclick=function(){if(!tok()){$('pm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
+ gh('/actions/workflows/jain-poster.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('pm').textContent=r.status===204?'✅ नया पोस्टर बनना शुरू। 3–4 मिनट बाद पेज फिर खोलें।':'❌ नहीं हुआ — कोड '+r.status})};
+Array.prototype.forEach.call(document.querySelectorAll('[data-wf]'),function(b){b.onclick=function(){if(!tok()){$('wfm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
+ if(!confirm('सभी सूचना-चालू उपयोगकर्ताओं को "'+b.getAttribute('data-n')+'" अभी भेजें?'))return;
+ gh('/actions/workflows/'+b.getAttribute('data-wf')+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('wfm').textContent=r.status===204?'✅ शुरू हो गया — 1–5 मिनट में सूचना जाएगी।':'❌ नहीं हुआ — कोड '+r.status}).catch(function(){$('wfm').textContent='❌ नेटवर्क समस्या।'})}});
+(function(){
+var RN=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'],MN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var OK={'शनि':[3,6,11],'मंगल':[3,6,11],'गुरु':[2,5,7,9,11],'बुध':[2,4,6,8,10,11],'शुक्र':[1,2,3,4,5,8,9,11,12],'राहु-केतु':[3,6,10,11]};
+var KR={'शनि':'कर्म, नौकरी, न्याय व परिश्रम','गुरु':'शिक्षा, विवाह, संतान, धर्म व धन','मंगल':'साहस, भूमि, भवन व ऊर्जा','बुध':'वाणी, व्यापार व बुद्धि','शुक्र':'सुख, वाहन, संबंध व कला','राहु-केतु':'अचानक बदलाव, भ्रम व इच्छाएँ'};
+var NM={'शनि':'शनिदेव','गुरु':'देव गुरु बृहस्पति','मंगल':'मंगल','बुध':'बुध','शुक्र':'शुक्र','राहु-केतु':'राहु-केतु'};
+var EV=[],OD=['','पहला','दूसरा','तीसरा','चौथा','पाँचवाँ','छठा','सातवाँ','आठवाँ','नौवाँ','दसवाँ','ग्यारहवाँ','बारहवाँ'];
+function dtx(e){var a=e.d.split('/');return (+a[0])+' '+MN[+a[1]-1]+' '+a[2]}
+function tm(e){var h=+e.t.split(':')[0],m=e.t.split(':')[1],ap=h<4?'रात':h<12?'सुबह':h<16?'दोपहर':h<19?'शाम':'रात',h12=h%12||12;return ap+' '+h12+':'+m+' बजे'}
+function head(e){var n=NM[e.p]||e.p;if(e.k==='राशि-परिवर्तन')return n+(e.p==='राहु-केतु'?' का':'')+' '+dtx(e)+' को '+tm(e)+' '+(e.p==='राहु-केतु'?'राहु '+RN[e.r]+' व केतु '+RN[(e.r+6)%12]+' में प्रवेश करेंगे।':RN[e.r]+' राशि में प्रवेश करेंगे।');
+ return n+' '+dtx(e)+' को '+tm(e)+' '+RN[e.r]+' राशि ('+e.nk+' नक्षत्र) में '+e.k+' होंगे।'}
+function ttl(e){return '🪐 ग्रह-गोचर: '+e.p+' '+dtx(e)+(e.k==='राशि-परिवर्तन'?' को '+RN[e.r]+' में':' को '+e.k)}
+function eff(e){var ok=OK[e.p]||[],o=[];for(var r=0;r<12;r++){var hs=((e.r-r+12)%12)+1;o.push({r:r,h:hs,ok:ok.indexOf(hs)>=0})}return o}
+function txt(e){var l=[ttl(e),'',head(e),e.p+' के कारक विषय: '+KR[e.p]+'। इन विषयों में असर माना जाता है।','','12 राशियों पर सामान्य संकेत (अपनी चंद्र-राशि से ग्रह कौन-से भाव में आएगा):'];
+ eff(e).forEach(function(x){l.push('• '+RN[x.r]+': '+OD[x.h]+' भाव — '+(x.ok?'अनुकूल':'सामान्य / सावधानी'))});
+ l.push('','यह केवल गोचर का परंपरागत नियम है; पूरा फल कुंडली, दशा व अन्य ग्रहों पर निर्भर करता है। 🙏 वरहिया जैन पंचांग');return l.join('\n')}
+function cur(){return EV[$('gsel').value|0]}
+function show(){var e=cur();if(e)$('gtx').value=txt(e);$('gim').style.display='none';$('gdl').innerHTML=''}
+fetch('gochar.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var t=new Date().toISOString().slice(0,10);EV=d.ev.filter(function(e){return e.iso>=t}).slice(0,25);
+ $('gsel').innerHTML=EV.map(function(e,i){return '<option value="'+i+'">'+e.d+' · '+e.p+' · '+(e.k==='राशि-परिवर्तन'?'→ '+RN[e.r]:e.k)+'</option>'}).join('');show()}).catch(function(){$('gm').textContent='❌ डेटा नहीं मिला (gochar.json)।'});
+$('gsel').onchange=show;
+$('gcp').onclick=function(){var v=$('gtx').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){$('gm').textContent='✅ कॉपी हो गया।'}).catch(function(){$('gtx').select();document.execCommand('copy');$('gm').textContent='✅ कॉपी हो गया।'})};
+$('gwa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent($('gtx').value),'_blank')};
+$('gpo').onclick=function(){var e=cur();if(!e)return;var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),F='"Noto Sans Devanagari","Mukta",sans-serif';
+ var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#6b1c28');gr.addColorStop(1,'#3d0f18');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle='#ffd978';g.textAlign='center';g.font='700 56px '+F;g.fillText('🪐 ग्रह-गोचर समाचार',W/2,100);
+ g.fillStyle='#fff3d0';g.font='700 76px '+F;g.fillText(e.p+' '+(e.k==='राशि-परिवर्तन'?'→ '+RN[e.r]:e.k),W/2,215);
+ g.font='500 40px '+F;g.fillStyle='#ffd978';g.fillText(dtx(e)+' · '+tm(e),W/2,285);
+ g.fillStyle='#fff3d0';g.font='400 32px '+F;g.fillText(e.k==='राशि-परिवर्तन'?(RN[e.r]+' राशि, '+e.nk+' नक्षत्र'):(RN[e.r]+' राशि, '+e.nk+' नक्षत्र में'),W/2,340);
+ var X=eff(e),cw=240,ch=185,gx=(W-4*cw-3*20)/2;
+ X.forEach(function(x,i){var cx=gx+(i%4)*(cw+20),cy=400+Math.floor(i/4)*(ch+20);g.fillStyle=x.ok?'#2e7d32':'#8a5a1a';g.beginPath();g.roundRect?g.roundRect(cx,cy,cw,ch,22):g.rect(cx,cy,cw,ch);g.fill();
+  g.fillStyle='#fff';g.font='700 44px '+F;g.fillText(RN[x.r],cx+cw/2,cy+66);g.font='400 30px '+F;g.fillText(OD[x.h]+' भाव',cx+cw/2,cy+112);g.font='700 30px '+F;g.fillText(x.ok?'अनुकूल':'सावधानी',cx+cw/2,cy+156)});
+ g.fillStyle='#ffd978';g.font='400 28px '+F;g.fillText('चंद्र-राशि से गोचर का परंपरागत नियम · पूरा फल कुंडली पर निर्भर',W/2,1210);
+ g.font='700 40px '+F;g.fillText('🙏 वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन',W/2,1290);
+ var u=c.toDataURL('image/png');$('gim').src=u;$('gim').style.display='block';
+ $('gdl').innerHTML='<a class="d" download="gochar.png" href="'+u+'">⬇️ डाउनलोड</a><button class="g" id="gsh">📤 साझा करें</button>';
+ $('gsh').onclick=function(){c.toBlob(function(b){var f=new File([b],'gochar.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:ttl(e)}).catch(function(){});else $('gm').textContent='इस फ़ोन में सीधा शेयर नहीं; डाउनलोड करके भेजें।'})}};
+$('gps').onclick=function(){var e=cur();if(!e)return;if(!tok()){$('gm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
+ var body=head(e);if(!confirm('सभी सूचना-चालू उपयोगकर्ताओं को यह सूचना अभी भेजें?\n\n'+ttl(e)+'\n'+body))return;
+ gh('/actions/workflows/special-push.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{title:ttl(e),body:body,url:'./'}})}).then(function(r){$('gm').textContent=r.status===204?'✅ सूचना भेजना शुरू — 1–2 मिनट में पहुँचेगी।':'❌ नहीं हुआ — कोड '+r.status}).catch(function(){$('gm').textContent='❌ नेटवर्क समस्या।'})};
+})();
+boot();
+
+var CO={items:[]};
+function odraw(){var h=CO.items.length?'':'<div class="m">अभी कोई अपना अवसर नहीं जुड़ा है।</div>';CO.items.forEach(function(c,i){h+='<div class="u"><b>'+c.e+' '+c.n+'</b><button class="r" data-i="'+i+'">हटाएँ</button></div>'});$('ol').innerHTML=h;[].forEach.call($('ol').querySelectorAll('button'),function(b){b.onclick=function(){CO.items.splice(+b.dataset.i,1);odraw();$('osm').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}})}
+fetch('custom_occasions.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){CO.items=j.items||[];odraw()}).catch(odraw);
+$('oadd').onclick=function(){var n=$('on').value.trim(),a=$('ot1').value.trim(),b=$('ot2').value.trim(),m=$('om').value.trim();if(!n||!a||!b||!m){$('osm').textContent='नाम, दोनों शीर्षक पंक्तियाँ और संदेश भरें।';return}
+ CO.items.push({n:n,e:$('oe').value.trim()||'🙏',t:[[a,b]],m:[m]});['on','oe','ot1','ot2','om'].forEach(function(i){$(i).value=''});odraw();$('osm').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
+$('osv').onclick=function(){if(!tok()){$('osm').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
+ $('osm').textContent='सहेज रहा हूँ…';
+ gh('/contents/custom_occasions.json').then(function(r){return r.json()}).then(function(f){
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(CO))));
+  return gh('/contents/custom_occasions.json',{method:'PUT',body:JSON.stringify({message:'admin: custom occasions',content:b64,sha:f.sha,branch:'main'})})})
+ .then(function(r){$('osm').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में पोस्टर मेकर में दिखेगा।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('osm').textContent='❌ नेटवर्क समस्या।'})};
+try{$('gpl').href='vyushti.html?r='+Date.now()}catch(e){}
+
+(function(){var B='https://varahiyahelpdesk.in/',L=[['🎨 वास्तु रंग-सलाह <span class="nw">🆕 नया</span>','https://varahiyahelpdesk.in/?vr=1','🎨 नया! वास्तु रंग-सलाह — राशि, नाम, विद्यार्थी, नौकरीपेशा व व्यवसाय के अनुसार शुभ रंग; कमरे/दिशा के रंग भी। निःशुल्क 👇'],['🙏 ज्योतिष परामर्श (UPI भुगतान)','https://varahiyahelpdesk.in/j','🙏 ज्योतिष परामर्श — कुंडली, विवाह, मुहूर्त, वास्तु; UPI से सरल भुगतान 👇'],['🏠 मुख्य लैंडिंग पेज (सभी सेवाएँ)','https://varahiyahelpdesk.in/l','🙏 वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — कुंडली, मिलान, पंचांग व मुहूर्त, पूरी तरह निःशुल्क 👇'],['🎉 शुभकामना पोस्टर मेकर',B+'vyushti.html','🙏 अपने नाम-फोटो के साथ शुभकामना पोस्टर बनाएँ — निःशुल्क 👇'],['🔆 वरहिया जैन पंचांग (ऐप)','https://varahiyahelpdesk.in/','🙏 जय जिनेन्द्र! वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — निःशुल्क ऐप: पंचांग, चौघड़िया, आहार समय, कुंडली, मुहूर्त, वास्तु। यहाँ खोलें 👇'],['🍽 आहार समय पोस्टर','https://varahiyahelpdesk.in/po','🙏 आज का आहार संबंधी समय — वरहिया जैन पंचांग 👇'],['📅 आज का पोस्टर',B+'aaj.html','🙏 आज का जैन पंचांग — वरहिया जैन पंचांग 👇'],['🌅 आज का जैन पंचांग (पेज)','https://varahiyahelpdesk.in/p','🙏 आज का जैन पंचांग — तिथि, चौघड़िया, राहुकाल, निःशुल्क 👇'],['🔮 निःशुल्क जन्म कुंडली','https://varahiyahelpdesk.in/k','🙏 निःशुल्क जन्म कुंडली — हिंदी में, PDF के साथ 👇'],['💍 कुंडली मिलान','https://varahiyahelpdesk.in/mil','🙏 विवाह से पहले कुंडली मिलान — निःशुल्क 👇'],['📅 शुभ मुहूर्त','https://varahiyahelpdesk.in/mu','🙏 विवाह, गृह-प्रवेश आदि के शुभ दिन — निःशुल्क 👇'],['🍽 आहार समय (जानकारी पेज)','https://varahiyahelpdesk.in/ah','🙏 श्रावक भोजन-काल, रात्रि-भोजन त्याग व भोज्य पदार्थों की मर्यादा 👇'],['👶 बालक भविष्यफल','https://varahiyahelpdesk.in/b','🙏 जन्म तारीख़ से बालक का भविष्यफल देखें — निःशुल्क 👇'],['📿 भक्तामर से आरोग्यता','https://varahiyahelpdesk.in/bh','🙏 भक्तामर स्तोत्र — काव्य-वार ऋद्धि, मंत्र व विधि 👇'],['🏠 वास्तु','https://varahiyahelpdesk.in/v','🙏 वास्तु के सरल नियम व उपाय — निःशुल्क 👇']],h='';
+L.forEach(function(x,i){h+='<div style="margin:8px 0"><b>'+x[0]+'</b><div><a class="d" href="'+x[1]+'" target="_blank">खोलें</a><button class="g" data-w="'+i+'">WhatsApp</button><button data-c="'+i+'">🔗 लिंक कॉपी</button></div></div>'});
+var e=document.getElementById('shl');if(!e)return;e.innerHTML=h;
+e.onclick=function(ev){var t=ev.target,w=t.getAttribute('data-w'),c=t.getAttribute('data-c');
+ if(w!==null){var x=L[+w];window.open('https://wa.me/?text='+encodeURIComponent(x[2]+'\n'+x[1]),'_blank')}
+ if(c!==null){var u=L[+c][1],m=document.getElementById('shm');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='लिंक कॉपी हो गया।'},function(){m.textContent=u})}}})();
+
+(function(){fetch('subs_count.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){document.getElementById('sbn').textContent=d.n;document.getElementById('sbt').textContent='अंतिम गिनती: '+d.at+' (भारतीय समय) · रोज़ रात 9 बजे अपडेट'}).catch(function(){document.getElementById('sbt').textContent='गिनती अभी उपलब्ध नहीं — आज रात 9 बजे पहली बार आएगी।'})})();
+</script>
+<script>
+(function(){
+var C=[['मुरैना',26.50,78.00],['सुमावली',26.42,77.90],['जौरा',26.34,77.80],['ग्वालियर',26.22,78.18],['अंबाह',26.70,78.23],['भिंड',26.56,78.79],['दतिया',25.67,78.46],['शिवपुरी',25.42,77.66],['दिल्ली',28.61,77.21]];
+var R=Math.PI/180;
+function sun(y,m,d,la,lo){
+ var N=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(N-1+(12-12)/24);
+ var eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ var dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ var c=(Math.cos(90.833*R)-Math.sin(la*R)*Math.sin(dc))/(Math.cos(la*R)*Math.cos(dc));
+ var H=Math.acos(Math.max(-1,Math.min(1,c)))/R/15,noon=12-(lo-82.5)/15-eot/60;
+ return {r:noon-H,s:noon+H};}
+function t(h){var m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60,ap=H>=12?'अपराह्न':(H<4?'रात्रि':'पूर्वाह्न');var h12=H%12||12;return h12+':'+(M<10?'0':'')+M+' '+(H>=12?'PM':'AM');}
+var sel=document.getElementById('smc');
+C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];sel.appendChild(o);});
+try{var sv=localStorage.getItem('vj_sm_city');if(sv!==null&&C[sv])sel.value=sv;}catch(e){}
+var W=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],MN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var txt='';
+function draw(){
+ var c=C[sel.value],n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),y=n.getFullYear(),m=n.getMonth()+1,d=n.getDate(),cur=n.getHours()+n.getMinutes()/60;
+ var u=sun(y,m,d,c[1],c[2]),r=u.r,s=u.s,dm=s-r,mid=(r+s)/2;
+ var rows=[['🌅 प्रातः सामायिक',r-dm/8,r+0.4],['☀️ मध्याह्न सामायिक',mid-0.4,mid+0.4],['🌇 सायं सामायिक',s-0.4,s+dm/8],['🌙 रात्रि (मध्यरात्रि) सामायिक',s+(24-dm)/2-0.4,s+(24-dm)/2+0.4]];
+ var nx=-1;for(var i=0;i<rows.length;i++){if(cur<=rows[i][2]){nx=i;break;}}
+ document.getElementById('smd').textContent=W[n.getDay()]+', '+d+' '+MN[m-1]+' '+y+' · सूर्योदय '+t(r)+' · सूर्यास्त '+t(s);
+ var h='',tx='🧘 *आज का सामायिक समय* — '+c[0]+'\n'+W[n.getDay()]+', '+d+' '+MN[m-1]+' '+y+'\n';
+ rows.forEach(function(x,i){var on=cur>=x[1]&&cur<=x[2],isn=(i===nx&&!on);
+  h+='<div style="display:flex;justify-content:space-between;padding:8px 10px;margin:4px 0;border-radius:8px;background:'+(on?'#d8f3dc':isn?'#fff3cd':'#faf5e8')+'"><b>'+x[0]+'</b><span>'+t(x[1])+' – '+t(x[2])+(on?' ✅ अभी':isn?' ⏭ अगला':'')+'</span></div>';
+  tx+='\n'+x[0]+': '+t(x[1])+' – '+t(x[2]);});
+ var PR=[['🌄 रात्रिक (प्रातः) प्रतिक्रमण',r-1.2,r],['🌆 दैवसिक (सायं) प्रतिक्रमण',s-0.4,s+0.8]];
+ h+='<div style="margin-top:8px;font-weight:700;color:#6b1c28">🙏 प्रतिक्रमण (दिगंबर जैन परंपरा)</div>';tx+='\n\n🙏 प्रतिक्रमण (दिगंबर परंपरा)';
+ PR.forEach(function(x){var on=cur>=x[1]&&cur<=x[2];h+='<div style="display:flex;justify-content:space-between;padding:8px 10px;margin:4px 0;border-radius:8px;background:'+(on?'#d8f3dc':'#faf5e8')+'"><b>'+x[0]+'</b><span>'+t(x[1])+' – '+t(x[2])+(on?' ✅ अभी':'')+'</span></div>';tx+='\n'+x[0]+': '+t(x[1])+' – '+t(x[2]);});
+ [['📿 प्रत्याख्यान (त्याग/नियम ग्रहण)',[['🌅 प्रातः — दिन भर का नियम/त्याग',r,r+0.8],['🌇 सायं — रात्रि के लिए आहार-जल त्याग',s-0.8,s]]],['🪞 आलोचना (दोष-निवेदन, प्रतिक्रमण के आरंभ में)',[['🌄 रात्रिक आलोचना',r-1.2,r-0.8],['🌆 दैवसिक आलोचना',s-0.4,s]]]].forEach(function(g){
+  h+='<div style="margin-top:8px;font-weight:700;color:#6b1c28">'+g[0]+'</div>';tx+='\n\n'+g[0];
+  g[1].forEach(function(x){var on=cur>=x[1]&&cur<=x[2];h+='<div style="display:flex;justify-content:space-between;padding:8px 10px;margin:4px 0;border-radius:8px;background:'+(on?'#d8f3dc':'#faf5e8')+'"><b>'+x[0]+'</b><span>'+t(x[1])+' – '+t(x[2])+(on?' ✅ अभी':'')+'</span></div>';tx+='\n'+x[0]+': '+t(x[1])+' – '+t(x[2]);});});
+ tx+='\n\n🍽 भोजन-काल: '+t(r+0.8)+' – '+t(s-0.8)+'\n\nवरहिया जैन पंचांग एवं वास्तु दर्शन';
+ h+='<div style="padding:6px 10px;font-size:13px;color:#555">🍽 भोजन-काल (सूर्योदय के 48 मिनट बाद से सूर्यास्त के 48 मिनट पहले तक): '+t(r+0.8)+' – '+t(s-0.8)+'</div>';
+ document.getElementById('smr').innerHTML=h;txt=tx;}
+sel.onchange=function(){try{localStorage.setItem('vj_sm_city',sel.value);}catch(e){}draw();};
+document.getElementById('smw').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');};
+draw();setInterval(draw,60000);
+})();
+
+(function(){
+var D={};
+function pad(n){return (n<10?'0':'')+n}
+function go(){
+ var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),k=pad(n.getDate())+'/'+(n.getMonth()+1)+'/'+n.getFullYear();
+ fetch('jainposter/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var el=document.getElementById('smp');if(!el)return;
+  if(d.dd+'/'+d.mm+'/'+d.yy!==k){el.innerHTML='';return;}
+  var tv=((d.five||[])[0]||[])[1]||{},t=tv.v||'',lm=d.lm||[],h='<div style="padding:8px 10px;margin:6px 0;border-radius:8px;background:#fdf1d6"><b>📅 आज की तिथि:</b> '+t+(tv.s?' ('+tv.s+')':'');
+  var ch=/चतुर्दशी/.test(t),sh=/^शुक्ल/.test(t);
+  if(ch)h+='<br>🙏 <b>पाक्षिक प्रतिक्रमण का दिन</b> (चतुर्दशी — दिगंबर परंपरा में प्रत्येक पक्ष)';
+  if(ch&&sh&&(lm[0]===3||lm[0]===7||lm[0]===11))h+='<br>🙏 <b>चातुर्मासिक प्रतिक्रमण का दिन</b> (आषाढ़/कार्तिक/फाल्गुन शुक्ल चतुर्दशी)';
+  if(ch&&sh&&lm[0]===5)h+='<br>🙏 <b>सांवत्सरिक प्रतिक्रमण/क्षमावाणी का समय</b> (भाद्रपद शुक्ल चतुर्दशी — दशलक्षण पर्व का समापन)';
+  h+='</div>';el.innerHTML=h;
+ }).catch(function(){});
+}
+go();setInterval(go,600000);
+})();
+
+(function(){
+function ist(add){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));n.setDate(n.getDate()+(add||0));return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
+var W=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+function fd(k){var a=k.split('-'),d=new Date(+a[0],a[1]-1,+a[2]);return a[2]+'/'+a[1]+' '+W[d.getDay()].slice(0,3);}
+function E(x){return String(x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});}
+fetch('jainposter/upcoming.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(u){
+ var D=u.days||[],t0=ist(0),i0=-1;D.forEach(function(x,i){if(i0<0&&x.d>=t0)i0=i;});
+ if(i0<0){document.getElementById('pvm').textContent='पर्व-सूची पुरानी है; अगली सुबह अपडेट होगी।';return;}
+ var T=D[i0],h='<div style="padding:8px 10px;border-radius:8px;background:#fdf1d6"><b>आज:</b> '+E(T.t)+' · '+E(T.m);
+ if(T.v)h+='<br>🌿 <b>पंच-पर्व/व्रत की तिथि</b> — हरी सब्ज़ी का त्याग व तप का विशेष दिन';
+ T.p.concat(T.k).forEach(function(z){h+='<br>🪔 '+E(z);});
+ if(!T.v&&!T.p.length&&!T.k.length)h+='<br>आज कोई विशेष पर्व नहीं।';
+ document.getElementById('pvt').innerHTML=h+'</div>';
+ var n='',c=0;for(var i=i0+1;i<D.length&&i<=i0+7;i++){var x=D[i],ev=x.p.concat(x.k);if(x.v&&!ev.length)ev=['पंच-पर्व तिथि · '+x.t];if(ev.length){c++;n+='<div style="padding:6px 8px;margin:3px 0;border-radius:8px;background:#faf5e8"><b>'+fd(x.d)+'</b> — '+ev.map(E).join('; ')+'</div>';}}
+ document.getElementById('pvn').innerHTML='<div style="margin-top:8px;font-weight:700;color:#6b1c28">अगले 7 दिन के पर्व</div>'+(n||'<div class="m">अगले 7 दिन कोई विशेष पर्व नहीं।</div>');
+ var q='',dl=function(d){return Math.round((new Date(d+'T00:00:00')-new Date(t0+'T00:00:00'))/864e5);};
+ var inA=D[i0].p.filter(function(z){return /अष्टान्हिका/.test(z)})[0];
+ if(inA)q+='<div>🪔 चल रहा है: '+E(inA)+'</div>';
+ var fa=null,fv=null;for(var j=i0;j<D.length;j++){var P=D[j].p.join('|');if(!fa&&/अष्टान्हिका पर्व — दिन 1\/8/.test(P)&&j>i0)fa=D[j];if(!fv&&/वर्षायोग \(मुनि-चातुर्मास\) स्थापना/.test(P)&&j>i0)fv=D[j];}
+ if(fa)q+='<div>अगली अष्टान्हिका (नंदीश्वर पूजा): <b>'+fd(fa.d)+'</b> से — '+dl(fa.d)+' दिन बाद ('+E(fa.m)+')</div>';
+ if(fv)q+='<div>वर्षायोग (मुनि-चातुर्मास) स्थापना: <b>'+fd(fv.d)+'</b> — '+dl(fv.d)+' दिन बाद</div>';
+ var rv=null;for(var k=i0+1;k<D.length;k++){if(D[k].p.indexOf('रोहिणी व्रत')>=0){rv=D[k];break;}}
+ if(rv)q+='<div>अगला रोहिणी व्रत: <b>'+fd(rv.d)+'</b> — '+dl(rv.d)+' दिन बाद</div>';
+ document.getElementById('pvc').innerHTML='<div style="margin-top:8px;font-weight:700;color:#6b1c28">आगामी बड़े अवसर</div>'+(q||'<div class="m">200 दिन में नहीं मिला।</div>');
+ document.getElementById('pvm').textContent='गणना ग्वालियर के सूर्योदय से; स्रोत: ऐप की तिथि-गणना (सूची रोज़ सुबह अपडेट होती है, बनी: '+u.gen+')।';
+}).catch(function(){document.getElementById('pvm').textContent='पर्व-सूची अभी उपलब्ध नहीं।';});
+/* जाप-गिनती */
+function ld(){try{return JSON.parse(localStorage.getItem('vj_jap')||'{}')}catch(e){return {}}}
+function sv(o){try{localStorage.setItem('vj_jap',JSON.stringify(o))}catch(e){}}
+function jr(){var o=ld(),t=ist(0),c=o[t]||0;document.getElementById('jpn').textContent=c+' माला';
+ var st=0,d=(o[ist(0)]>0)?0:1;while(o[ist(-d)]>0&&d<400){st++;d++;}
+ var tot=0;for(var k in o)tot+=o[k];
+ var dots='';for(var i=20;i>=0;i--){var ok=o[ist(-i)]>0;dots+='<span title="'+ist(-i)+'" style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:50%;background:'+(ok?'#2e7d32':'#e6dcc3')+'"></span>';}
+ var done=0;for(var i2=0;i2<21;i2++)if(o[ist(-i2)]>0)done++;
+ document.getElementById('jpt').textContent='आज '+(c*108)+' जाप · लगातार '+st+' दिन · पिछले 21 दिन में '+done+'/21 दिन · कुल '+tot+' माला (इसी फ़ोन में सहेजा)';
+ document.getElementById('jpd').innerHTML=dots;}
+document.getElementById('jp1').onclick=function(){var o=ld(),t=ist(0);o[t]=(o[t]||0)+1;sv(o);jr();};
+document.getElementById('jpm').onclick=function(){var o=ld(),t=ist(0);o[t]=Math.max(0,(o[t]||0)-1);sv(o);jr();};
+document.getElementById('jpr').onclick=function(){var o=ld();delete o[ist(0)];sv(o);jr();};
+jr();
+})();
+
+(function(){
+var DEF=[['आज का पंचांग','🌅 आज का पंचांग'],['दैनिक मुहूर्त','🕰️ दैनिक मुहूर्त'],['जैन तिथि दर्पण','🪔 जैन तिथि दर्पण'],['वरहिया जैन तिथि दर्पण','🪔 वरहिया जैन तिथि दर्पण'],['मासिक पंचांग','📜 मासिक पंचांग'],['वार्षिक पंचांग','📆 वार्षिक पंचांग'],['.vjgrp[data-k="up"]','🧰 उपयोगी साधन'],['.vjgrp[data-k="pu"]','🙏 पूजन व स्वाध्याय'],['भोज्य पदार्थों की मर्यादा','🌾 भोज्य पदार्थों की मर्यादा'],['सूतक-पातक समाधान','🕊️ सूतक-पातक समाधान'],['आज का त्याग एवं नियम','🌿 आज का त्याग एवं नियम'],['भद्रबाहु संहिता','📜 भद्रबाहु संहिता'],['भक्तामर स्तोत्र दिव्य शक्ति','📿 भक्तामर स्तोत्र दिव्य शक्ति'],['जन्म कुंडली','🔮 जन्म कुंडली'],['कुंडली मिलान','💍 कुंडली मिलान'],['.vjnjc','🧭 नष्ट जातक कुंडली'],['.vjgrp[data-k="bh"]','🔮 भविष्यफल'],['.vjblc','👶 आज जन्मे बालक का भविष्यफल'],['.vjgrp[data-k="jy"]','🪐 ज्योतिष'],['.vjgrp[data-k="vs"]','🏠 वास्तु'],['व्यक्तित्व विकास','🌱 व्यक्तित्व विकास'],['.vjgrp[data-k="ps"]','🖼️ पोस्टर'],['सभी टैब की सूची','📋 सभी टैब की सूची']];
+var LB={};DEF.forEach(function(d){LB[d[0]]=d[1]});
+var REPO='vimalshubham3-tech/varahiya-kundli',FILE='menu_order.json',cur=[];
+function $(i){return document.getElementById(i)}
+function E(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function st(m){$('mo_s').textContent=m}
+function norm(a){var o=[];(a||[]).forEach(function(k){if(LB[k]&&o.indexOf(k)<0)o.push(k)});DEF.forEach(function(d){if(o.indexOf(d[0])<0)o.push(d[0])});return o}
+function draw(){$('mo_l').innerHTML=cur.map(function(k,i){return '<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #eee"><b style="flex:1;font-size:15px">'+(i+1)+'. '+E(LB[k])+'</b><button data-u="'+i+'">⬆️</button><button data-d="'+i+'">⬇️</button></div>'}).join('')}
+$('mo_l').onclick=function(e){var b=e.target.closest('button');if(!b)return;var u=b.getAttribute('data-u'),d=b.getAttribute('data-d'),i;
+ if(u!==null){i=+u;if(i>0){var t=cur[i];cur[i]=cur[i-1];cur[i-1]=t}}else if(d!==null){i=+d;if(i<cur.length-1){var t2=cur[i];cur[i]=cur[i+1];cur[i+1]=t2}}draw()};
+function load(){var p=null;try{p=JSON.parse(localStorage.getItem('vj_menu_ord')||'null')}catch(e){}
+ if(p&&p.length){cur=norm(p);draw();st('इस डिवाइस का अपना क्रम दिख रहा है।');return}
+ cur=norm([]);draw();
+ fetch(FILE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.order){cur=norm(j.order);draw();st('सबके लिए प्रकाशित क्रम दिख रहा है।')}else st('अभी सबके लिए कोई अलग क्रम नहीं है (डिफ़ॉल्ट)।')}).catch(function(){})}
+$('mo_me').onclick=function(){try{localStorage.setItem('vj_menu_ord',JSON.stringify(cur));st('इस डिवाइस में लागू। ऐप खोलकर देखें (ऐप को एक-दो बार बंद-चालू करना पड़ सकता है)।')}catch(e){st('सहेजना विफल')}};
+$('mo_mr').onclick=function(){try{localStorage.removeItem('vj_menu_ord')}catch(e){}st('इस डिवाइस का अपना क्रम हटा दिया।');load()};
+var AK={};function ask(id,msg){var n=Date.now();if(AK[id]&&n-AK[id]<8000){AK[id]=0;return true}AK[id]=n;st('❓ '+msg);return false}
+function tok(){try{return localStorage.getItem('vj_gh_tok')||''}catch(e){return ''}}
+$('mo_ts').onclick=function(){var v=$('mo_t').value.trim();if(!v){st('टोकन भरें');return}try{localStorage.setItem('vj_gh_tok',v)}catch(e){}$('mo_t').value='';st('टोकन इस डिवाइस में सहेजा गया।')};
+$('mo_td').onclick=function(){try{localStorage.removeItem('vj_gh_tok')}catch(e){}st('टोकन हटाया गया।')};
+function api(m,b){return fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE+(m==='GET'?'?ref=main':''),{method:m,headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'},body:b?JSON.stringify(b):undefined})}
+function b64(t){var by=new TextEncoder().encode(t),s='';by.forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function sha(){return api('GET').then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);return r.json().then(function(j){return j.sha})})}
+$('mo_pub').onclick=function(){if(!tok()){st('पहले नीचे GitHub टोकन सहेजें।');return}
+ if(!ask('mo_pub','यह सभी उपयोगकर्ताओं का मेन्यू-क्रम बदल देगा। पक्का हो तो इसी बटन को एक बार फिर दबाएँ।'))return;st('⏳ प्रकाशित हो रहा है…');
+ sha().then(function(h){var b={message:'menu order (admin)',content:b64(JSON.stringify({order:cur,at:new Date().toISOString()})),branch:'main'};if(h)b.sha=h;return api('PUT',b)}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ प्रकाशित। उपयोगकर्ताओं को नया क्रम ऐप खोलने पर (कुछ मिनट में) दिखेगा।')}).catch(function(e){st('विफल: '+e.message+' (टोकन/अनुमति जाँचें)')})};
+$('mo_rs').onclick=function(){if(!tok()){st('पहले नीचे GitHub टोकन सहेजें।');return}
+ if(!ask('mo_rs','सबके लिए क्रम डिफ़ॉल्ट पर लौटेगा। पक्का हो तो इसी बटन को एक बार फिर दबाएँ।'))return;st('⏳ हो रहा है…');
+ sha().then(function(h){if(!h){st('सबके लिए पहले से डिफ़ॉल्ट क्रम है।');return}return api('DELETE',{message:'menu order reset (admin)',sha:h,branch:'main'}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ सबके लिए डिफ़ॉल्ट क्रम लौटा दिया।')})}).catch(function(e){st('विफल: '+e.message)})};
+load();
+})();
+</script></body></html>
