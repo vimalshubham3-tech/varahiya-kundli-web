@@ -1,0 +1,18 @@
+RewriteEngine On
+# old github.io project path -> root
+RewriteRule ^varahiya-kundli/?(.*)$ /$1 [R=301,L]
+# extensionless short links (/ah, /bh, /k ...) -> .html like GitHub Pages
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+# unknown extensionless address -> app home (files with an extension keep normal 404)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^.]*)$ /fix.php?p=$1 [QSA,L]
+
+# internal GitHub workflow files are not for visitors
+RewriteRule ^\.github(/|$) - [F,L]
+
+# push/ scripts are used by GitHub workflows only; the site needs just daily.json
+RewriteRule ^push/(?!daily\.json$) - [F,L]

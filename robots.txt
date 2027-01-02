@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /vjadmin-k7x2.html
+Disallow: /yuva-k7x2.html
+
+Sitemap: https://varahiyahelpdesk.in/sitemap.xml
